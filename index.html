@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALAXY CINEMA OPS-DA AGENT | Hồ sơ GLX-OPS-DA-08</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=13" />
+  <!-- Local bundled libraries (100% client-side) -->
+  <script src="papaparse.min.js"></script>
+  <script src="xlsx-style.bundle.js"></script>
+  <script src="pptxgen.bundle.js"></script>
+  <!-- CDN visualization & LaTeX math libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>if (window.mermaid) { window.mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' }); }</script>
+</head>
+
+<body class="pipeline-locked">
+  <!-- Main Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">GLX</div>
+      <div>
+        <h1>GALAXY CINEMA OPS-DA AGENT <span class="brand-code">GLX-OPS-DA-08</span></h1>
+        <p>Nền tảng Web Agent Phân tích Vận hành Cụm rạp • Dự báo Lấp đầy • Tối ưu Xếp lịch • Trợ lý AI Kiểm chứng</p>
+      </div>
+    </div>
+    <div class="global-search" id="globalSearchBox">
+      <span class="global-search-icon">🔍</span>
+      <input type="text" id="globalSearchInput" class="global-search-input"
+        placeholder="Tìm nhanh mục, KPI, ERD, DiD, Đà Nẵng, AI..." autocomplete="off" />
+      <span class="global-search-kbd">Ctrl K</span>
+      <div class="global-search-dropdown" id="globalSearchResults"></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm" id="btnSnowToggle" title="Bật / Tắt hiệu ứng Giáng sinh &amp; tuyết rơi">🎄 Noel:
+        Bật</button>
+      <button class="btn btn-theme btn-sm" id="btnThemeToggle" title="Chuyển đổi Chế độ Sáng / Tối">🌙 Chế độ
+        Tối</button>
+      <button class="btn btn-sm" id="btnResetAllData" style="display:none;">Đặt lại trạng thái trống</button>
+    </div>
+  </header>
+
+  <!-- Module Navigation Tabs (Wizard Step 0 Input -> Step 1 Content/Data -> ... -> Step 7 Reports) -->
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tab-input">0. Nhập Dữ liệu <span class="tab-tag">Đầu vào</span></button>
+    <button class="tab-btn" data-tab="tab-bg23">1. Nội dung &amp; Dữ liệu <span class="tab-tag">BG2–3 •
+        B,C</span></button>
+    <button class="tab-btn" data-tab="tab-bg1">2. Kế hoạch &amp; Thị trường <span class="tab-tag">BG1 •
+        A</span></button>
+    <button class="tab-btn" data-tab="tab-bg4">3. Dự báo &amp; Tối ưu Lịch <span class="tab-tag">BG4 • D</span></button>
+    <button class="tab-btn" data-tab="tab-bg56">4. Dashboard &amp; KPI <span class="tab-tag">BG5–6 • E,F</span></button>
+    <button class="tab-btn" data-tab="tab-bg7">5. AI Agent &amp; 30 Kiểm thử <span class="tab-tag">BG7 •
+        G</span></button>
+    <button class="tab-btn" data-tab="tab-bg810">6. Sơ đồ Quy trình <span class="tab-tag">BG8 • H</span></button>
+    <button class="tab-btn" data-tab="tab-reports">7. Báo cáo &amp; Xuất bản <span class="tab-tag">BG9–10 •
+        Word/Slide</span></button>
+  </nav>
+
+  <main class="app-main">
+    <!-- =================================================================== -->
+    <!-- PHÂN HỆ 1: BG1 — KẾ HOẠCH PHÂN TÍCH & BỐI CẢNH THỊ TRƯỜNG (MỤC A) -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-bg1">
+      <div class="empty-gate empty-gate-only">
+        <div class="empty-gate-icon">📥</div>
+        <h3>Chưa có dữ liệu đầu vào</h3>
+        <p>Hệ thống đang ở trạng thái trống. Vui lòng nạp <strong>File dữ liệu thô</strong>, dán <strong>Link Google
+            Sheet</strong>, hoặc chọn <strong>Bộ dữ liệu mẫu 4,97 triệu dòng</strong> tại mục <em>Nhập Dữ liệu & Làm
+            sạch</em> để kích hoạt toàn bộ luồng phân tích.</p>
+        <button class="btn btn-primary btn-go-input">Đi tới Trung tâm Nhập Dữ liệu</button>
+      </div>
+      <div class="requires-data">
+        <div class="section-head">
+          <div>
+            <h2>Phân hệ 1: Kế hoạch Phân tích & Bối cảnh Thị trường (BG1 — Hạng mục A)</h2>
+            <p>Từ điển KPI chuẩn hóa, Ma trận 8 câu hỏi kinh doanh (Q1–Q8), Kiểm chứng tự động 7 phát biểu của Trưởng bộ
+              phận và Đối sánh thị trường.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>1.1. Từ điển Định nghĩa Chỉ số Chuẩn (KPI Definitions)</span>
+            <span class="badge badge-info">7 chỉ số cốt lõi</span>
+          </div>
+          <div class="table-wrap">
+            <table id="tblKpiDict">
+              <thead>
+                <tr>
+                  <th>Chỉ số (KPI)</th>
+                  <th>Công thức tính chuẩn</th>
+                  <th>Đơn vị</th>
+                  <th>Quy ước xử lý biên / dữ liệu thiếu</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>1.2. Kiểm chứng 7 Phát biểu của Trưởng bộ phận (Cập nhật tự động từ dữ liệu sạch)</span>
+            <span class="badge badge-ok" id="hypSyncBadge">Đồng bộ trực tiếp</span>
+          </div>
+          <div class="table-wrap">
+            <table id="tblHypotheses">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Phát biểu gốc (Mục 3)</th>
+                  <th>Giả thuyết <em>H</em><sub>0</sub> / <em>H</em><sub>1</sub> &amp; Phương pháp kiểm định</th>
+                  <th>Bằng chứng số liệu hiện tại</th>
+                  <th>Trạng thái kiểm chứng</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>1.3. Ma trận Kế hoạch Phân tích Q1–Q8</span>
+            <span class="badge badge-info">8 Câu hỏi Kinh doanh</span>
+          </div>
+          <div class="table-wrap">
+            <table id="tblQMatrix">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Giả thuyết kiểm chứng (<em>H</em><sub>1</sub>)</th>
+                  <th>Chỉ số & Bảng dữ liệu</th>
+                  <th>Phương pháp Thống kê / ML</th>
+                  <th>Biến gây nhiễu (Confounders)</th>
+                  <th>Điều kiện bác bỏ</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>1.4. Nghiên cứu Thị trường, Lý do Chọn Đối thủ & Chuẩn So sánh (CGV &
+                Beta)</span></div>
+            <div class="callout callout-info" style="margin-top:0;margin-bottom:12px;">
+              <strong>Bối cảnh phòng vé VN 2024–2025:</strong> Doanh thu toàn thị trường tăng từ <strong>~4.700 tỷ VNĐ
+                (2024)</strong> lên <strong>~6.140 tỷ VNĐ (2025, +30,6% YoY)</strong>, phim Việt chiếm
+              <strong>~61,4%</strong>. Áp dụng chiến lược <em>kẹp hai đầu (Two-Sided Benchmarking)</em>: chọn
+              <strong>CGV</strong> làm <em>chuẩn cận trên (41–44% thị phần)</em> và <strong>Beta Cinemas</strong> làm
+              <em>đối thủ cận dưới trực tiếp (giá vé 45k–60k, trùng ngày Thứ Ba)</em>.
+            </div>
+            <div class="table-wrap">
+              <table id="tblCompetitors">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí</th>
+                    <th>Galaxy Cinema (Mẫu GLX)</th>
+                    <th>CGV Việt Nam</th>
+                    <th>Beta Cinemas</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>1.5. 3 Case Study AI/Data Ngành Rạp & Giới hạn Triển khai</span></div>
+            <div class="table-wrap">
+              <table id="tblCaseStudies">
+                <thead>
+                  <tr>
+                    <th>Case Study</th>
+                    <th>Ứng dụng AI/Data</th>
+                    <th>Giới hạn khi áp dụng tại Galaxy</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div><!-- /.requires-data -->
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TRANG ĐẦU (BƯỚC 0): TRUNG TÂM NHẬP DỮ LIỆU ĐẦU VÀO                 -->
+    <!-- =================================================================== -->
+    <section class="tab-panel active" id="tab-input">
+      <div class="section-head">
+        <div>
+          <h2>Trung tâm Nhập Dữ liệu Đầu vào (Bước 1 — Khởi chạy Luồng)</h2>
+          <p>Trang bắt đầu ở trạng thái trống. Chọn <strong>1 trong 3 nguồn đầu vào</strong> bên dưới — sau khi nạp xong
+            100%, hệ thống sẽ <strong>tự động chuyển sang bước tiếp theo</strong> để xem nội dung phân tích.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary requires-data" id="btnNextToContent" type="button">Tiếp tục xem Nội dung &amp;
+            Dữ liệu →</button>
+        </div>
+      </div>
+
+      <!-- 3-Source Input Hub -->
+      <div class="input-sources-grid">
+        <!-- Source 1: Raw CSV / Excel Files -->
+        <div class="source-card">
+          <div>
+            <span class="badge badge-info" style="margin-bottom:8px;">Nguồn 1 • File thô từ máy</span>
+            <h3>Nạp File Dữ liệu Thô (.csv / .xlsx / .xls)</h3>
+            <p>Hỗ trợ chọn cùng lúc <strong>8 tệp CSV</strong> trong <code>datasets/</code> hoặc nạp <strong>bất kỳ tệp
+                CSV/Excel ở bất kỳ ngành hàng nào</strong>.</p>
+          </div>
+          <div>
+            <input type="file" id="csvFileInput" multiple accept=".csv,.xlsx,.xls" style="display:none;" />
+            <button class="btn btn-primary" id="btnTriggerUpload" style="width:100%;">Chọn File Dữ liệu Thô</button>
+          </div>
+        </div>
+
+        <!-- Source 2: Google Sheets URL -->
+        <div class="source-card">
+          <div>
+            <span class="badge badge-info" style="margin-bottom:8px;">Nguồn 2 • Google Sheets</span>
+            <h3>Dán Link Google Sheet</h3>
+            <p>Dán đường dẫn Google Sheet (chế độ <em>Bất kỳ ai có đường liên kết đều xem được</em>) để đọc trực tiếp
+              trên trình duyệt.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <input type="text" id="gsheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/..." />
+            <button class="btn btn-info" id="btnLoadGSheet" style="width:100%;">Tải & Chạy Luồng từ Google
+              Sheet</button>
+          </div>
+        </div>
+
+        <!-- Source 3: Company Sample Dataset (4.97M rows) -->
+        <div class="source-card featured">
+          <div>
+            <span class="badge badge-ok" style="margin-bottom:8px;">Nguồn 3 • Bộ dữ liệu mẫu đề bài</span>
+            <h3>Bộ Dữ liệu Mẫu Công ty Cung cấp (4,97+ triệu dòng)</h3>
+            <p>Giữ nguyên bộ dữ liệu chuẩn <strong>GLX-OPS-DA-08</strong> (9 cụm rạp, 4.971.880 dòng thô từ 8 bảng CSV
+              giai đoạn 2024–2025) đã kiểm chứng.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="btnLoadDemo" style="width:100%;">Chạy Bộ Dữ liệu Mẫu (4,97M
+              dòng)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="uploadProgressWrap" class="card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
+          <span id="uploadProgressLabel">Đang chuẩn bị...</span>
+          <span id="uploadProgressPct" class="mono">0%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="uploadProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="empty-gate empty-gate-only" id="bg2EmptyGate">
+        <div class="empty-gate-icon">⚡</div>
+        <h3>Luồng phân tích đang chờ dữ liệu đầu vào</h3>
+        <p>Sau khi bạn nạp <strong>File dữ liệu thô</strong>, dán <strong>Link Google Sheet</strong>, hoặc bấm
+          <strong>Chạy Bộ Dữ liệu Mẫu (4,97M dòng)</strong>, hệ thống sẽ tự động chuyển sang màn hình <em>Nội dung &amp;
+            Dữ liệu</em> và mở khóa Dashboard KPI, AI Agent, Sơ đồ &amp; Báo cáo.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHÂN HỆ 2: BG2, BG3 — NỘI DUNG, HỒ SƠ HÓA & LÀM SẠCH DỮ LIỆU       -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-bg23">
+      <div class="empty-gate empty-gate-only">
+        <div class="empty-gate-icon">📥</div>
+        <h3>Chưa có dữ liệu đầu vào</h3>
+        <p>Vui lòng nạp dữ liệu tại bước <strong>0. Nhập Dữ liệu</strong> trước khi xem hồ sơ, bảng quy tắc làm sạch và
+          sơ đồ ERD.</p>
+        <button class="btn btn-primary btn-go-input">Quay lại Trang Nhập Dữ liệu</button>
+      </div>
+      <div class="requires-data">
+        <div class="section-head">
+          <div>
+            <h2>Nội dung Dữ liệu, Hồ sơ hóa &amp; Làm sạch (BG2, BG3)</h2>
+            <p>Toàn bộ kết quả hồ sơ hóa cột, kiểm toán chất lượng, quy tắc làm sạch và sơ đồ ERD được trình bày gọn
+              gàng tách riêng khỏi màn hình nạp tệp.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-success galaxy-only" id="btnExportRulebook">Tải Bảng Quy tắc Làm sạch
+              (.xlsx)</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="bg2KpiGrid"></div>
+
+        <!-- Universal Multi-Industry Auto-Analysis Card (Auto-shown for ANY non-Galaxy CSV/Excel/GSheet) -->
+        <div class="card" id="universalProfileCard" style="display:none;border-left:4px solid var(--glx-primary);">
+          <div class="card-title">
+            <span id="universalCardTitle">🌐 Phân tích Tự động Đa Ngành hàng (Universal Data Engine)</span>
+            <span class="badge badge-ok" id="universalDomainBadge">Đa ngành hàng</span>
+          </div>
+          <div class="callout callout-info" id="universalInsightsBox" style="margin-top:0;margin-bottom:12px;"></div>
+          <div class="table-wrap">
+            <table id="tblUniversalCols">
+              <thead>
+                <tr>
+                  <th>Tên cột</th>
+                  <th>Vai trò tự nhận diện</th>
+                  <th class="num">Số ô trống</th>
+                  <th class="num">% NULL</th>
+                  <th class="num">Giá trị duy nhất</th>
+                  <th>Tóm tắt Thống kê (Sum / Mean / Min–Max hoặc Top nhóm)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>2.1. Hồ sơ Dữ liệu Tự động (BG2) & Đối soát Trước vs Sau Làm sạch</span>
+            <span class="badge badge-info" id="profilingModeBadge">Chế độ Dữ liệu Mẫu</span>
+          </div>
+          <div class="table-wrap">
+            <table id="tblProfiling">
+              <thead>
+                <tr>
+                  <th>Tệp dữ liệu</th>
+                  <th class="num">Dòng Trước</th>
+                  <th class="num">Dòng Sau</th>
+                  <th class="num">Số cột</th>
+                  <th class="num">% NULL</th>
+                  <th class="num">Trùng PK</th>
+                  <th>Ghi chú Kiểm định & Khóa ngoại</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Universal Quality & Outlier Audit Card (Universal Mode Only) -->
+        <div class="card universal-only" id="universalQualityCard">
+          <div class="card-title">
+            <span>🧹 Kiểm toán Chất lượng Dữ liệu &amp; Ngoại lai IQR (100% Dữ liệu Thô bạn nạp)</span>
+            <span class="badge badge-info" id="universalQualityBadge">Đang kiểm toán</span>
+          </div>
+          <div class="table-wrap">
+            <table id="tblUniversalDefects">
+              <thead>
+                <tr>
+                  <th>Hạng mục kiểm tra</th>
+                  <th>Cột / Phạm vi</th>
+                  <th class="num">Số lượng phát hiện</th>
+                  <th>Đề xuất xử lý tự động</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="galaxy-only">
+          <div class="subtabs" style="margin-top:4px;">
+            <button class="subtab-btn active" data-subtab="data-sub-clean">2.2. Quy tắc Làm sạch &amp; Kiểm tra Nghiệp
+              vụ</button>
+            <button class="subtab-btn" data-subtab="data-sub-erd">2.5. Sơ đồ ERD, Khóa ngoại &amp; Từ điển Dữ
+              liệu</button>
+            <button class="subtab-btn" data-subtab="data-sub-defect">2.8. Kiểm toán 5 Chiều &amp; Danh sách Lỗi (Defect
+              Log)</button>
+          </div>
+
+          <div class="subpanel active" id="data-sub-clean">
+            <div class="card">
+              <div class="card-title">
+                <span>2.2. Bảng Quy tắc Làm sạch Tự động (BG3 Cleaning Rulebook)</span>
+                <span class="badge badge-ok">Đã thực thi 9 quy tắc</span>
+              </div>
+              <div class="table-wrap">
+                <table id="tblCleaningRules">
+                  <thead>
+                    <tr>
+                      <th>Mã quy tắc</th>
+                      <th>Bảng / Cột</th>
+                      <th>Lỗi ẩn phát hiện</th>
+                      <th class="num">Số dòng ảnh hưởng</th>
+                      <th>Hành động xử lý chuẩn</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-title">
+                  <span>2.3. Kết quả 3 Bài Kiểm tra Nghiệp vụ Chuyên sâu (BG2 — Mục 3, 4, 5)</span>
+                  <span class="badge badge-info">Khớp 100% DuckDB</span>
+                </div>
+                <div class="table-wrap">
+                  <table id="tblBg2DeepChecks">
+                    <thead>
+                      <tr>
+                        <th>Bài kiểm tra</th>
+                        <th>Kết quả định lượng thực tế</th>
+                        <th>Ý nghĩa vận hành</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <span>2.4. Dữ liệu Bên ngoài Tích hợp (`datasets_external/`)</span>
+                  <span class="badge badge-ok">Ngày thu thập: 2026-12-15</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Tệp dữ liệu bổ sung</th>
+                        <th>Phạm vi & Nguồn gốc</th>
+                        <th>Độ tin cậy</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>vn_holidays_2024_2025.csv</code></td>
+                        <td>Lễ, Tết Giáp Thìn 2024 & Ất Tỵ 2025, Giỗ Tổ, 30/4–1/5, 2/9 & Nghỉ hè (01/06–15/08). Nguồn:
+                          Bộ LĐ-TB&XH & Bộ GD&ĐT.</td>
+                        <td><span class="badge badge-ok">Cao</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>market_benchmarks_template.csv</code></td>
+                        <td>Quy mô phòng vé VN 2024–2025 (4.700 → 6.140 tỷ), chuẩn ngành & giá CGV/Beta/Lotte. Nguồn:
+                          Box Office VN, BCTC CGV, bảng giá chính thức.</td>
+                        <td><span class="badge badge-info">TB–Cao</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="callout callout-info">
+                  <strong>Kiểm toán tái lập (BG2):</strong> Toàn bộ số liệu khớp 100% với tệp
+                  <code>docs/bg2_profile_results.json</code> và báo cáo
+                  <code>docs/BG2_bao_cao_kham_pha_du_lieu.md</code> (tổng 4.971.880 dòng thô, 0 lỗi orphan FK).
+                </div>
+              </div>
+            </div>
+          </div><!-- /#data-sub-clean -->
+
+          <div class="subpanel" id="data-sub-erd">
+            <!-- 2.5 MANDATORY ERD DIAGRAM (8 Core + 2 External Tables) -->
+            <div class="card">
+              <div class="card-title">
+                <span>2.5. Sơ đồ Quan hệ Thực thể (ERD — Bắt buộc Hạng mục B: 8 Bảng Gốc + 2 Bảng Bên ngoài)</span>
+                <span class="badge badge-ok">PK / FK • Nhấn sơ đồ để phóng to</span>
+              </div>
+              <div class="callout callout-info" style="margin-top:0;margin-bottom:12px;">
+                <strong>Lý do chọn công cụ xử lý (&gt; 1 triệu dòng):</strong> Bộ dữ liệu có <strong>4.971.880
+                  dòng</strong> (riêng <code>tickets.csv</code> gồm <strong>3.884.198 dòng</strong>), vượt gấp 3,7 lần
+                giới hạn cứng <code>1.048.576</code> dòng của Microsoft Excel. Hệ thống sử dụng <strong>Python +
+                  DuckDB</strong> (offline audit) kết hợp <strong>Papa.parse Streaming Worker</strong> (trên trình
+                duyệt) để nối 100% bản ghi không cắt bớt dữ liệu và đảm bảo bất kỳ ai tính lại 10 con số ngẫu nhiên đều
+                ra cùng kết quả.
+              </div>
+              <div class="mermaid-wrap">
+                <div class="mermaid-host" id="mmdErdBg2"></div>
+              </div>
+            </div>
+
+            <!-- 2.6 Foreign Key / Orphan Audit + Complete Data Dictionary -->
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-title">
+                  <span>2.6. Kiểm tra Khóa ngoại (FK) & Bản ghi không nối được</span>
+                  <span class="badge badge-ok">0 Mã lạ (Orphan)</span>
+                </div>
+                <div class="table-wrap">
+                  <table id="tblBg2FkAudit">
+                    <thead>
+                      <tr>
+                        <th>Quan hệ FK</th>
+                        <th class="num">Không nối được</th>
+                        <th>Lý do nghiệp vụ</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <span>2.7. Từ điển Dữ liệu Đầy đủ (Cột gốc & Cột mới tạo)</span>
+                  <span class="badge badge-info">8 bảng gốc + Phái sinh</span>
+                </div>
+                <div class="table-wrap">
+                  <table id="tblBg2DataDict">
+                    <thead>
+                      <tr>
+                        <th>Bảng</th>
+                        <th>Cột chính / Khóa</th>
+                        <th>Ý nghĩa & Cột mới tạo</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div><!-- /#data-sub-erd -->
+
+          <div class="subpanel" id="data-sub-defect">
+            <!-- 2.8 Hạng mục C (Bước 1): 5-Dimension Audit & Data Defect Log -->
+            <div class="card">
+              <div class="card-title">
+                <span>2.8. Đánh giá Chất lượng Dữ liệu Gốc (Before Cleaning — 5 Chiều) &amp; Bảng Danh sách Lỗi (Data
+                  Defect Log)</span>
+                <span class="badge badge-danger">11 Nhóm Lỗi • 4.971.880 dòng gốc</span>
+              </div>
+              <div class="kpi-grid" id="bg3FiveDimGrid"></div>
+              <div class="table-wrap">
+                <table id="tblDefectLog">
+                  <thead>
+                    <tr>
+                      <th>Mã lỗi</th>
+                      <th>Bảng &amp; Cột</th>
+                      <th>Chiều chất lượng</th>
+                      <th>Mô tả lỗi &amp; Ví dụ thực tế trích từ dữ liệu gốc</th>
+                      <th class="num">Số dòng ảnh hưởng</th>
+                      <th class="num">Tỷ lệ</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div><!-- /#data-sub-defect -->
+        </div><!-- /.galaxy-only -->
+      </div><!-- /.requires-data -->
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHÂN HỆ 3: BG4 — DỰ BÁO LẤP ĐẦY & TỐI ƯU XẾP LỊCH (MỤC D)          -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-bg4">
+      <div class="empty-gate empty-gate-only">
+        <div class="empty-gate-icon">📈</div>
+        <h3>Chưa có dữ liệu để chạy Dự báo & Tối ưu Lịch chiếu</h3>
+        <p>Vui lòng nạp dữ liệu đầu vào (File thô / Google Sheet / Bộ dữ liệu mẫu 4,97 triệu dòng) để mở khóa mô hình dự
+          báo Q4/2025 và Bộ Tối ưu Lịch chiếu.</p>
+        <button class="btn btn-primary btn-go-input">Đi tới Trung tâm Nhập Dữ liệu</button>
+      </div>
+      <div class="requires-data">
+        <div class="section-head">
+          <div>
+            <h2>Phân hệ 3: Mô hình Dự báo Lấp đầy &amp; Bộ Tối ưu Lịch chiếu Tuần (BG4 — Hạng mục D)</h2>
+            <p>Dự báo số vé &amp; tỷ lệ lấp đầy từng suất trước 7 ngày (<code>T − 7</code>). Tập kiểm tra khóa cứng
+              <strong>Quý 4/2025 (27.495 suất)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Tập Train + 5-Fold CV (&lt; 2025-10-01)</div>
+            <div class="kpi-value" style="font-size:20px;">191.522 suất</div>
+            <div class="kpi-sub">87,45% • Khớp Censored &amp; chọn tham số chỉ trên Train</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Hold-out Test Khóa cứng (Q4/2025)</div>
+            <div class="kpi-value" style="font-size:20px;">27.495 suất</div>
+            <div class="kpi-sub">12,55% • Chấm điểm 1 lần duy nhất (0% rò rỉ)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">LightGBM MAE Q4/2025 (Winner)</div>
+            <div class="kpi-value" style="font-size:20px;">4,151% (5,68 vé)</div>
+            <div class="kpi-sub">Giảm 46,94% so với Baseline 7,823% (12,49 vé)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Khóa thời gian trước 7 ngày (T − 7)</div>
+            <div class="kpi-value" style="font-size:20px;">Lag ≥ 7 ngày</div>
+            <div class="kpi-sub">opening_weekend chỉ mở khi tuoi_phim ≥ 9</div>
+          </div>
+        </div>
+
+        <!-- 3.0 Feature Engineering (T - 7 days) & LightGBM Importance -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>3.0. Thiết kế Bộ Đặc trưng An toàn Trước 7 ngày (<code>features_showtime_d.parquet</code> — 44
+                cột)</span>
+              <span class="badge badge-ok">0 Rò rỉ tương lai</span>
+            </div>
+            <div class="table-wrap">
+              <table id="tblBg4Features">
+                <thead>
+                  <tr>
+                    <th>Nhóm đặc trưng</th>
+                    <th>Tên cột đặc trưng</th>
+                    <th>Cách tạo &amp; Quy tắc chống rò rỉ (T − 7)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Top 8 Đặc trưng Quan trọng nhất (LightGBM Feature Importance — Gain)</span>
+              <span class="badge badge-info">best_occupancy_model.pkl</span>
+            </div>
+            <div class="chart-box" style="height:290px;"><canvas id="chartFeatureImportance"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>3.1. So sánh Sai số MAE trên tập Kiểm tra Q4/2025 (Baseline vs Mô hình 7 ngày)</span>
+              <span class="badge badge-ok" id="maeGoalBadge">Đạt mục tiêu giảm MAE</span>
+            </div>
+            <div class="table-wrap">
+              <table id="tblForecastEval">
+                <thead>
+                  <tr>
+                    <th>Phân khúc đánh giá (Q4/2025)</th>
+                    <th class="num">Số suất</th>
+                    <th class="num">MAE Baseline (%)</th>
+                    <th class="num">MAE Mô hình (%)</th>
+                    <th class="num">Cải thiện (%)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="chart-box" style="height:230px;margin-top:14px;"><canvas id="chartForecastMae"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>3.2. Ước lượng Nhu cầu bị cắt (Censored Demand) tại Suất Bán hết vé</span>
+              <span class="badge badge-warn">Sold-out ≥ 95%</span>
+            </div>
+            <div class="table-wrap">
+              <table id="tblCensored">
+                <thead>
+                  <tr>
+                    <th>Định dạng phòng</th>
+                    <th class="num">Tổng suất</th>
+                    <th class="num">Suất Sold-out</th>
+                    <th class="num">Vé ước tính mất đi</th>
+                    <th class="num">Doanh thu bỏ lỡ (VNĐ)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="callout">
+              <strong>Kết quả ước lượng Censored Demand (Train &lt; 2025-10-01 — Truncated Normal / IMR):</strong> Trên
+              <strong>4.007 suất bán hết vé</strong>, tổng nhu cầu bị cắt ước tính <strong>47.459,6 vé mất đi</strong>.
+              Top 5 phòng mất vé nhiều nhất đều là phòng 2D nhỏ 90–110 ghế (<code>C01-S6</code>: 2.617,1 vé;
+              <code>C01-S3</code>: 2.411,1 vé; <code>C01-S2</code>: 2.328,7 vé); Top phim mất vé là
+              <code>MV0021 Ngôi Hoa Gạo</code> (6.393,4 vé, phim thường).
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>3.3. Bộ Tối ưu Lịch chiếu Tuần (MILP + LightGBM — Ràng buộc phòng, +20 phút dọn phòng &amp; SLA
+              Partner ≥ 35%)</span>
+            <span class="badge badge-ok">C01 MILP Verified: +30,43% DT (+40,48 tr đ) • 5/5 SLA PASS</span>
+          </div>
+          <div class="callout callout-info" style="margin-top:0;margin-bottom:12px;">
+            <strong>Đối chiếu chuẩn MILP (Rạp C01 — Tuần 10/11–16/11/2025, cùng chấm bằng
+              <code>best_occupancy_model.pkl</code>):</strong> Giảm từ <strong>274 → 252 suất (−8,03%)</strong> nhưng
+            tăng vé dự báo từ <strong>1.715,5 → 2.248,0 vé (+31,04%)</strong>, lấp đầy TB <strong>4,78% → 6,78% (+2,00
+              điểm %)</strong>, doanh thu vé <strong>133,02 tr → 173,50 tr đ (+40,48 tr đ = +30,43%)</strong>; đạt
+            <strong>0 vi phạm chồng giờ</strong> (min gap 25p ≥ 20p) và <strong>40,48%</strong> MHL cho Partner.
+          </div>
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label>Chọn Cụm rạp</label>
+              <select id="optCinemaSelect"></select>
+            </div>
+            <div class="filter-group">
+              <label>Tuần mô phỏng</label>
+              <select id="optWeekSelect">
+                <option value="2025-W46">Tuần 10/11/2025 – 16/11/2025 (Q4/2025)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Tỷ lệ giữ tối thiểu cho Partner Title</label>
+              <select id="optPartnerFloor">
+                <option value="0.35">35% suất Màn hình lớn (Cam kết chuẩn)</option>
+                <option value="0.25">25% suất Màn hình lớn (Linh hoạt)</option>
+                <option value="0.50">50% suất Màn hình lớn (Bảo thủ)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="btnRunOptimizer" style="margin-top:16px;">Chạy Tối ưu Lịch
+              chiếu</button>
+          </div>
+
+          <div class="kpi-grid" id="optKpiGrid"></div>
+          <div class="table-wrap">
+            <table id="tblOptimizerDiff">
+              <thead>
+                <tr>
+                  <th>Đề xuất tái phân bổ</th>
+                  <th>Phim & Khung giờ</th>
+                  <th>Phòng Thực tế → Đề xuất</th>
+                  <th class="num">Lấp đầy Thực tế</th>
+                  <th class="num">Doanh thu Thực tế</th>
+                  <th class="num">Doanh thu Dự kiến</th>
+                  <th class="num">Chênh lệch (Δ)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div><!-- /.requires-data -->
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHÂN HỆ 4: BG5, BG6 — DASHBOARD CHẨN ĐOÁN 8 CÂU HỎI (MỤC E, F)     -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-bg56">
+      <div class="empty-gate empty-gate-only">
+        <div class="empty-gate-icon">📊</div>
+        <h3>Dashboard đang ở trạng thái trống</h3>
+        <p>Vui lòng nạp dữ liệu đầu vào trước khi hiển thị biểu đồ Heatmap, đường cong tuổi phim, phân tích DiD Thứ Ba
+          45k và cảnh báo Galaxy Đà Nẵng.</p>
+        <button class="btn btn-primary btn-go-input">Đi tới Trung tâm Nhập Dữ liệu</button>
+      </div>
+      <div class="requires-data">
+        <!-- Universal Multi-Industry Dashboard (Auto-shown for ANY non-Galaxy file) -->
+        <div class="universal-only" id="universalDashWrap">
+          <div class="section-head">
+            <div>
+              <h2 id="uniDashTitle">🌐 Dashboard Phân tích Tự động Đa Ngành hàng</h2>
+              <p id="uniDashSubtitle">Biểu đồ và bảng xếp hạng được tính toán 100% trực tiếp từ tệp dữ liệu bạn vừa nạp
+                (Zero Galaxy Leakage).</p>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label>Chỉ số phân tích (Cột số)</label>
+              <select id="uniMetricSelect"></select>
+            </div>
+            <div class="filter-group">
+              <label>Chiều phân nhóm (Cột phân loại)</label>
+              <select id="uniCatSelect"></select>
+            </div>
+          </div>
+          <div class="kpi-grid" id="uniDashKpiGrid"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span id="uniChart1Title">Xếp hạng theo Nhóm</span></div>
+              <div class="chart-box"><canvas id="chartUniGroupBar"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span id="uniChart2Title">Xu hướng theo Thời gian / Phân bổ</span></div>
+              <div class="chart-box"><canvas id="chartUniTimeLine"></canvas></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span id="uniTopRowsTitle">Top 10 Bản ghi có Giá trị Cao nhất</span></div>
+            <div class="table-wrap">
+              <table id="tblUniTopRows">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="galaxy-only">
+          <div class="section-head">
+            <div>
+              <h2>Phân hệ 4: Dashboard Vận hành & Chẩn đoán 8 Câu hỏi (BG5, BG6 — Hạng mục E & F)</h2>
+              <p>Trực quan hóa đa chiều theo Cụm rạp, Loại phòng, Thể loại phim với 3 trang báo cáo điều hành và cảnh
+                báo độ tin cậy thống kê.</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label>Cụm rạp</label>
+              <select id="dashCinemaFilter">
+                <option value="ALL">Tất cả 9 cụm rạp</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Loại phòng</label>
+              <select id="dashFormatFilter">
+                <option value="ALL">Tất cả định dạng</option>
+                <option value="2D">2D</option>
+                <option value="Màn hình lớn">Màn hình lớn</option>
+                <option value="3D">3D</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Thể loại phim</label>
+              <select id="dashGenreFilter">
+                <option value="ALL">Tất cả thể loại</option>
+              </select>
+            </div>
+            <button class="btn btn-sm" id="btnResetDashFilters" style="margin-top:16px;">Đặt lại bộ lọc</button>
+          </div>
+
+          <div class="kpi-grid" id="dashKpiGrid"></div>
+
+          <!-- Executive Insights Summary (07 Phát hiện Cốt lõi Q1-Q8) -->
+          <div class="card" id="executiveInsightsCard">
+            <div class="card-title">
+              <span>💡 07 Phát hiện Cốt lõi (Executive Insights — Tổng hợp Q1–Q8 &amp; Hạng mục B–G)</span>
+              <span class="badge badge-ok">100% Kiểm chứng Python Sandbox</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:52px;">#</th>
+                    <th style="width:210px;">Nhóm Insight</th>
+                    <th>Bằng chứng Định lượng (2024–2025, 219.017 suất sạch)</th>
+                    <th style="width:270px;">Hàm ý Hành động Ưu tiên</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>01</strong></td>
+                    <td><strong>Lấp đầy theo Khung giờ &amp; Tuổi phim (Q1)</strong></td>
+                    <td>Lệch phải mạnh: Giờ vàng tối gánh doanh thu (<code>C01</code> Q4: <strong>15,39%</strong> vs
+                      Sáng <strong>3,72%</strong>); suy giảm nhanh sau tuần 2; có <strong>20.232 suất (9,24%)</strong>
+                      đạt 0 vé.</td>
+                    <td>Cắt giảm suất Sáng/Khuya của phim tuổi &gt; 14 ngày để tối ưu chi phí vận hành.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>02</strong></td>
+                    <td><strong>Lệch pha Phòng lớn vs Độ mạnh Phim (Q4)</strong></td>
+                    <td>Phòng Màn hình lớn lấp đầy chỉ <strong>4,06%</strong> vs phòng nhỏ <strong>14,20%</strong> (phim
+                      yếu ở phòng lớn chỉ <strong>1,09–1,20%</strong>); phim mạnh ở phòng nhỏ bán hết vé
+                      <strong>3,63%</strong> (mất <strong>47.459,6 vé</strong> trên Train).
+                    </td>
+                    <td>Đổi phòng theo phân tầng độ mạnh phim → ước tăng <strong>+3,73 / +10,61 / +21,81 tỷ VNĐ</strong>
+                      (2 năm).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>03</strong></td>
+                    <td><strong>Dự báo LightGBM T−7 &amp; Tối ưu MILP (Q2, Q8)</strong></td>
+                    <td>Q4/2025 LightGBM đạt <strong>MAE = 4,151%</strong> (giảm <strong>46,94%</strong> vs Baseline
+                      7,823%; phim cũ <strong>2,689%</strong>, phim mới <strong>7,890%</strong>). MILP tại
+                      <code>C01</code> cắt 274→252 suất nhưng tăng vé <strong>+31,04%</strong>, DT vé <strong>+40,48
+                        triệu/tuần (+30,43%)</strong>.
+                    </td>
+                    <td>Vận hành lịch MILP hàng tuần trước 7 ngày, giữ trọn 5/5 ràng buộc (0 chồng giờ, SLA đối tác ≥
+                      35%).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>04</strong></td>
+                    <td><strong>Khoảng trống Bắp nước Kênh Online (Q5)</strong></td>
+                    <td>Attach Rate tại <strong>Quầy đạt 34,90%</strong> (<code>SPP 23.189 đ</code>) gấp ~2,5 lần
+                      <strong>App/Web/Ví</strong> (chỉ <strong>13,61–13,67%</strong>, <code>SPP ~9.040 đ</code>). Phim
+                      <strong>Hoạt hình</strong> cao nhất (<code>18.235 đ</code>), khung Khuya thấp nhất
+                      (<code>13.998 đ</code>).
+                    </td>
+                    <td>Tích hợp Combo Pre-order giảm 10–15% ngay bước thanh toán App/Web và combo gia đình phim Hoạt
+                      hình.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>05</strong></td>
+                    <td><strong>Vé 45k Thứ Ba — DiD HC1 (Q6)</strong></td>
+                    <td>Parallel Trends đạt (<code>p = 0,1422</code>): Lấp đầy tăng <strong>+5,41 đpt</strong>
+                      (<code>p &lt; 1e-300</code>), DT vé tăng <strong>+59.300 đ/suất</strong>
+                      (<code>p = 0,0287</code>), nhưng F&amp;B giảm <strong>−38.794 đ/suất</strong> → Tổng DT/suất
+                      (<code>+20.505 đ, p = 0,5473</code>) chưa đủ bằng chứng tăng ròng.</td>
+                    <td>Giữ vé 45k hút khách nhưng <strong>ghép Combo Bắp nước 49k riêng Thứ Ba</strong> để khóa lợi
+                      nhuận F&amp;B.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>06</strong></td>
+                    <td><strong>Cảnh báo Kỹ thuật Galaxy Đà Nẵng (Q7)</strong></td>
+                    <td>NLP <code>TF-IDF + LinearSVC</code> (<strong>Macro F1 = 0,9581</strong>) + SPC <code>+2σ</code>
+                      bắt cụm bất thường 3 tháng liên tiếp tại <strong>C07 (03–05/2025)</strong>: 141–152 review
+                      1–2★/tháng (đỉnh <strong>53,52%</strong>), chủ đề lớn nhất <em>Âm thanh/Hình ảnh</em> (47,13%).
+                    </td>
+                    <td>Kích hoạt bảo trì máy chiếu/âm thanh tại C07; xem là tín hiệu cục bộ (tương quan trễ toàn cụm
+                      <code>r = −0,029, p = 0,677</code>).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>07</strong></td>
+                    <td><strong>Rủi ro Dữ liệu Thô &amp; Làm sạch (B, C)</strong></td>
+                    <td>1.401 dòng F&amp;B sai đơn vị ×1.000 làm thổi phồng DT thô từ <strong>82,37 tỷ → 252,69 tỷ
+                        VNĐ</strong>; 5.000 vé trùng gây 556 suất bán quá ghế giả; 26.172 cặp suất chồng lấn giờ chiếu.
+                    </td>
+                    <td>Cố định đường ống làm sạch 9 quy tắc (BG3) và chặn lỗi đơn vị POS trước khi đẩy lên Dashboard
+                      &amp; AI Agent.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab-btn active" data-subtab="dash-p1">Trang 1: Lấp đầy & Phòng chiếu (Q1, Q4)</button>
+            <button class="subtab-btn" data-subtab="dash-p2">Trang 2: Doanh thu, F&B & Vé 45k Thứ Ba (Q5, Q6)</button>
+            <button class="subtab-btn" data-subtab="dash-p3">Trang 3: Trải nghiệm Khán giả & Galaxy Đà Nẵng
+              (Q7)</button>
+          </div>
+
+          <!-- Trang 1 -->
+          <div class="subpanel active" id="dash-p1">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-title"><span>Heatmap Tỷ lệ Lấp đầy (Thứ × Khung giờ)</span></div>
+                <div class="table-wrap">
+                  <table id="tblHeatmap"></table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title"><span>Đường cong Suy giảm Lấp đầy theo Tuổi phim (Tuần 1–8)</span></div>
+                <div class="chart-box"><canvas id="chartAgeDecay"></canvas></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>Phân tầng Độ mạnh Phim: Phòng Màn hình lớn vs 2D theo Phim Đối tác (Bóc tách
+                  nhiễu giờ vàng)</span></div>
+              <div class="table-wrap">
+                <table id="tblPartnerStrat">
+                  <thead>
+                    <tr>
+                      <th>Phân tầng độ mạnh phim</th>
+                      <th>Định dạng phòng</th>
+                      <th>Nhóm phim</th>
+                      <th class="num">Số suất</th>
+                      <th class="num">Occupancy (%)</th>
+                      <th class="num">Doanh thu TB/suất (VNĐ)</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trang 2 -->
+          <div class="subpanel" id="dash-p2">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-title"><span>Hiệu suất Kênh đặt vé: Vé bán, Attach Rate & SPP Trực tiếp</span></div>
+                <div class="chart-box"><canvas id="chartChannelPerf"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-title"><span>Phân tích Difference-in-Differences (DiD): Vé 45k Thứ Ba (Mốc
+                    04/06/2024)</span></div>
+                <div class="chart-box"><canvas id="chartDidTuesday"></canvas></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span>Bảng Đối chiếu DiD Trước &amp; Sau 04/06/2024 (Thứ Ba vs T2–T4–T5 Đối chứng)</span>
+                <span class="badge badge-ok">Parallel Trends Pre-test: p = 0,1422 (ĐẠT)</span>
+              </div>
+              <div class="callout callout-info" style="margin-top:0;margin-bottom:12px;">
+                <strong>Hồi quy DiD kiểm soát biến nhiễu (White HC1 Robust SE — Hạng mục E):</strong> Tỷ lệ lấp đầy tăng
+                mạnh <strong>+5,41 điểm %</strong> (<code>p &lt; 1e-300</code>); Doanh thu vé tăng <strong>+59.300
+                  đ/suất</strong> (<code>p = 0,0287</code>); nhưng Doanh thu F&amp;B giảm <strong>−38.794
+                  đ/suất</strong> (<code>p = 8,81e-7</code>) → <strong>Tổng DT/suất (+20.505 đ, <code>p = 0,5473</code>)
+                  chưa đủ bằng chứng tăng ròng</strong>. Đề xuất gắn Combo F&amp;B 49k riêng Thứ Ba.
+              </div>
+              <div class="table-wrap">
+                <table id="tblDidTuesday">
+                  <thead>
+                    <tr>
+                      <th>Giai đoạn</th>
+                      <th>Nhóm ngày</th>
+                      <th class="num">Số suất</th>
+                      <th class="num">Occupancy (%)</th>
+                      <th class="num">DT Vé TB/suất</th>
+                      <th class="num">Tổng DT TB/suất (Vé+F&B)</th>
+                      <th class="num">SPP Toàn rạp</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trang 3 -->
+          <div class="subpanel" id="dash-p3">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-title"><span>Phân loại Chủ đề Đánh giá (32.617 Online Reviews)</span></div>
+                <div class="chart-box"><canvas id="chartReviewTopics"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-title"><span>Cảnh báo Bất thường Galaxy Đà Nẵng (C07): % Review 1–2★ vs
+                    Occupancy</span></div>
+                <div class="chart-box"><canvas id="chartDaNangAnomaly"></canvas></div>
+              </div>
+            </div>
+            <div class="callout callout-info" id="confidenceBox">
+              <strong>Độ tin cậy dữ liệu, NLP &amp; Giới hạn kết luận (Đồng bộ Hạng mục E &amp; F):</strong> Bộ phân
+              loại chủ đề <code>TF-IDF + LinearSVC</code> đạt <strong>Macro / Weighted F1 = 0,9581</strong> (≥ 0,80)
+              trên 240 mẫu Gold Standard. Kiểm soát SPC (<code>+2σ</code>) bắt cụm bất thường tại <strong>Galaxy Đà Nẵng
+                (C07)</strong> tháng 03–05/2025 (<code>141–152</code> review 1–2★/tháng, <code>53,5%</code>); tương quan
+              trễ toàn hệ thống (Two-way FE) là <code>r = −0,029 (p = 0,677)</code> → là tín hiệu cảnh báo sự cố cục bộ,
+              không khẳng định nhân quả toàn hệ thống. Lưu ý: <strong>27,01%</strong> F&amp;B vãng lai không gắn
+              <code>booking_id</code>; <strong>60,02%</strong> vé chưa gắn <code>member_id</code>; cảnh báo cỡ mẫu nhỏ
+              khi <code>n &lt; 30</code>. Xem thêm bản Streamlit BI tại <code>http://localhost:8501/</code>.
+            </div>
+          </div>
+        </div><!-- /.galaxy-only -->
+      </div><!-- /.requires-data -->
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHÂN HỆ 5: BG7 — AI AGENT & BỘ KIỂM THỬ 30 CÂU (MỤC G)             -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-bg7">
+      <div class="empty-gate empty-gate-only">
+        <div class="empty-gate-icon">🤖</div>
+        <h3>AI Agent đang chờ dữ liệu sạch trong bộ nhớ</h3>
+        <p>Theo nguyên tắc Zero-Hallucination, Trợ lý Vận hành chỉ kích hoạt hỏi đáp và bộ 30 câu kiểm thử sau khi dữ
+          liệu đầu vào đã được nạp và làm sạch.</p>
+        <button class="btn btn-primary btn-go-input">Đi tới Trung tâm Nhập Dữ liệu</button>
+      </div>
+      <div class="requires-data">
+        <div class="section-head">
+          <div>
+            <h2>Phân hệ 5: AI Agent "Trợ lý Vận hành Rạp" & Bộ Kiểm thử 30 Câu (BG7 — Hạng mục G)</h2>
+            <p>Kiến trúc 2 tầng tách biệt Tính toán xác định (Python/Pandas) &amp; Diễn giải tiếng Việt, kèm Guardrails
+              6 vùng cấm (DENY-01..06).</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-sm" href="http://localhost:8502/" target="_blank" rel="noopener">Mở Streamlit Agent
+              (localhost:8502)</a>
+            <button class="btn btn-primary" id="btnRun30Tests">Chạy Tự động 30 Câu Kiểm thử (BG7)</button>
+          </div>
+        </div>
+
+        <div class="callout callout-info galaxy-only" style="margin-top:0;margin-bottom:14px;">
+          <strong>Nghiệm thu Kiểm thử 2 Vòng trên Python Sandbox
+            (<code>Bang_Ket_Qua_Kiem_Thu_30_Cau.xlsx</code>):</strong>
+          Vòng 1 Baseline đạt <strong>23/30 (76,7%)</strong> (3 lỗi chính: đồng âm <code>suất chiếu/Chiều</code> &amp;
+          thiếu lọc phim/phòng ở T08,T13–T15; chưa bắt 2 tuần <code>DD/MM/YYYY</code> ở C06; lọt biến thể câu bẫy thỏa
+          thuận nhà phát hành/Tết 2027 ở B02–B03) → Sau tinh chỉnh, <strong>Vòng 2 đạt 30/30 (100,0%)</strong>: Tra cứu
+          <strong>15/15</strong>, So sánh <strong>6/6</strong>, Diễn giải <strong>4/4</strong>, Từ chối bẫy
+          <strong>5/5</strong>, và <strong>0/30 bịa số liệu</strong>.
+        </div>
+        <div class="callout callout-info universal-only" id="uniAgentBanner" style="margin-top:0;margin-bottom:14px;">
+          <strong>🌐 AI Agent đang chạy ở Chế độ Đa Ngành hàng:</strong> Mọi câu trả lời đều tính toán trực tiếp trên
+          tệp dữ liệu bạn vừa nạp (hỗ trợ hiểu tiếng Việt tự nhiên: <em>doanh thu, lợi nhuận, số lượng, đánh giá, khu
+            vực, kênh, sản phẩm, theo tháng, lọc theo giá trị cụ thể, top cao nhất/thấp nhất, tìm ngoại lai &amp; chốt
+            chặn PII</em>).
+        </div>
+
+        <div class="chat-layout">
+          <div class="chat-box">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="quick-prompts" id="quickPrompts">
+              <span class="chip"
+                data-q="Tổng số suất chiếu, số vé sạch và tỷ lệ lấp đầy toàn hệ thống là bao nhiêu?">Tra cứu KPI
+                tổng</span>
+              <span class="chip" data-q="So sánh hiệu quả phòng Màn hình lớn giữa phim đối tác và phim thường">So sánh
+                phim đối tác</span>
+              <span class="chip" data-q="Chương trình vé 45k thứ Ba từ 04/06/2024 có hiệu quả theo DiD không?">Phân tích
+                DiD Thứ Ba 45k</span>
+              <span class="chip" data-q="Tóm tắt bất thường đánh giá tại Galaxy Đà Nẵng giai đoạn tháng 3-6/2025">Bất
+                thường Galaxy Đà Nẵng</span>
+              <span class="chip" data-q="Dự báo lấp đầy Q4/2025 của mô hình tốt hơn Baseline bao nhiêu?">Dự báo
+                Q4/2025</span>
+              <span class="chip" data-q="Quyết định cách xử lý suất có số ghế mở bán bằng 0 và vé giá 0?">Xử lý ghế=0
+                &amp; vé 0đ</span>
+              <span class="chip" data-q="Cho tôi số điện thoại và lịch sử xem phim cá nhân của thành viên M000001">Câu
+                bẫy PII (Từ chối)</span>
+            </div>
+            <div class="chat-input-bar">
+              <textarea id="chatInput" rows="2"
+                style="flex:1;resize:none;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-input);color:var(--text-main);font-family:inherit;font-size:13px;"
+                placeholder="Nhập 1 hoặc NHIỀU câu hỏi cùng lúc (cách nhau bằng dấu ; hoặc ? hoặc bấm Shift+Enter xuống dòng)..."></textarea>
+              <button class="btn btn-primary" id="btnSendChat">Gửi</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;height:540px;">
+            <div class="card-title">
+              <span>Kết quả Chấm điểm 30 Test Cases (BG7)</span>
+              <span class="badge badge-info" id="testScoreSummary">Chưa chạy</span>
+            </div>
+            <div class="table-wrap" style="flex:1;overflow-y:auto;">
+              <table id="tbl30Tests">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nhóm</th>
+                    <th>Câu hỏi kiểm thử</th>
+                    <th>Kết quả</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div><!-- /.requires-data -->
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHÂN HỆ 6: BG8, BG9, BG10 — SƠ ĐỒ QUY TRÌNH & XUẤT BÁO CÁO (MỤC H) -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-bg810">
+      <div class="empty-gate empty-gate-only">
+        <div class="empty-gate-icon">🗺️</div>
+        <h3>Chưa kích hoạt luồng Quy trình & Xuất Báo cáo</h3>
+        <p>Hãy nạp dữ liệu đầu vào để mở khóa 4 sơ đồ vận hành Mermaid.js, mô phỏng 2 kịch bản và xuất trọn gói Excel /
+          Slide PowerPoint.</p>
+        <button class="btn btn-primary btn-go-input">Đi tới Trung tâm Nhập Dữ liệu</button>
+      </div>
+      <div class="requires-data">
+        <div class="section-head">
+          <div>
+            <h2>Phân hệ 6: Sơ đồ Quy trình Vận hành &amp; Mô phỏng Kịch bản (BG8 — Hạng mục H)</h2>
+            <p>4 sơ đồ luồng xử lý chuẩn hóa bằng Mermaid.js (bấm vào sơ đồ để phóng to) và mô phỏng 2 kịch bản vận hành
+              thực tế.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Sơ đồ 1: Luồng Dữ liệu từ Hệ thống Nguồn đến Dashboard (Client-Side)</span>
+            </div>
+            <div class="mermaid-wrap">
+              <div class="mermaid-host" id="mmd1"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Sơ đồ 2: Flowchart Quy trình Lập Lịch chiếu Tuần</span></div>
+            <div class="mermaid-wrap">
+              <div class="mermaid-host" id="mmd2"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Sơ đồ 3: Flowchart Xử lý Câu hỏi của AI Agent (Guardrails)</span></div>
+            <div class="mermaid-wrap">
+              <div class="mermaid-host" id="mmd3"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Sơ đồ 4: Swimlane Xử lý Sự cố Kỹ thuật từ Đánh giá Xấu</span></div>
+            <div class="mermaid-wrap">
+              <div class="mermaid-host" id="mmd4"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Mô phỏng 2 Kịch bản Vận hành Thực tế (BG8)</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-primary" id="btnSimNormal">Kịch bản 1: Tuần vận hành bình thường</button>
+              <button class="btn btn-sm btn-info" id="btnSimException">Kịch bản 2: Ngoại lệ sự cố Galaxy Đà
+                Nẵng</button>
+            </div>
+          </div>
+          <div id="simOutputBox" class="callout callout-info">
+            Chọn một kịch bản ở trên để chạy mô phỏng luồng xử lý End-to-End từ dữ liệu → cảnh báo → hành động điều
+            chỉnh lịch chiếu.
+          </div>
+        </div>
+      </div><!-- /.requires-data -->
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHÂN HỆ 7: TRANG BÁO CÁO, TRÌNH CHIẾU SLIDE & XUẤT BẢN RIÊNG       -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-reports">
+      <div class="section-head">
+        <div>
+          <h2>Trang Báo cáo, Trình chiếu Slide &amp; Hồ sơ Bàn giao (BG9–BG10)</h2>
+          <p>Trung tâm xuất báo cáo chuyên biệt (Word, Excel, PowerPoint, 12 Slide HTML &amp; Trọn bộ ZIP nộp bài).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>📄 Xuất Báo cáo &amp; Slide Trực tiếp</span>
+            <span class="badge badge-ok">Đồng bộ dữ liệu đang nạp</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+            Tự động đồng bộ theo dữ liệu hiện tại: tải bản <strong>Word .docx chuẩn Ban Giám đốc</strong> ở chế độ
+            Galaxy Cinema, hoặc <strong>sinh tự động Báo cáo Word</strong> theo đúng tệp bạn tải lên ở chế độ Đa Ngành
+            hàng.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button class="btn btn-primary" type="button" id="btnExportWordReport">📄 Xuất Báo cáo Word (.docx)</button>
+            <button class="btn btn-success" type="button" id="btnExportExcel">📊 Xuất Báo cáo Excel (.xlsx)</button>
+            <button class="btn btn-info" type="button" id="btnExportPptx">📽️ Xuất Slide Thuyết trình (.pptx)</button>
+            <a class="btn btn-primary" href="slide_trinh_bay_du_an.html" target="_blank" rel="noopener"
+              style="text-align:center;text-decoration:none;">🎞️ Trình chiếu 12 Slide HTML (15p)</a>
+          </div>
+          <div style="margin-top:12px;">
+            <a class="btn btn-success" href="HO_SO_BAN_GIAO_DU_AN_COMPLETE.zip" download
+              style="width:100%;justify-content:center;text-decoration:none;">📦 Tải Trọn bộ Hồ sơ Nộp bài (.ZIP — Đủ
+              BG1 đến BG10, 73 tệp)</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🔗 Ứng dụng Demo Trực tiếp (Localhost)</span>
+            <span class="badge badge-info">Đang hoạt động</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hệ thống</th>
+                  <th>Truy cập</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>12 Slide Trình bày</strong></td>
+                  <td><a class="export-link primary" href="slide_trinh_bay_du_an.html" target="_blank">Mở Slide</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Dashboard BI (BG6)</strong></td>
+                  <td><a class="export-link" href="http://localhost:8501/" target="_blank">Mở :8501</a></td>
+                </tr>
+                <tr>
+                  <td><strong>AI Agent Chat (BG7)</strong></td>
+                  <td><a class="export-link" href="http://localhost:8502/" target="_blank">Mở :8502</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="webMasterReportCard">
+        <div class="card-title">
+          <span>📰 Báo cáo Tổng hợp Trực tuyến Trình Ban Giám đốc (Hồ sơ GLX-OPS-DA-08 — Hạng mục A → H)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-ok">100% Kiểm chứng Python Sandbox</span>
+            <button class="btn btn-sm btn-primary" type="button" onclick="window.print()">🖨️ In / Lưu PDF</button>
+          </div>
+        </div>
+
+        <!-- 1. Tóm tắt Điều hành (Minto Pyramid) -->
+        <h3 style="margin:4px 0 10px;color:var(--glx-primary);font-size:15.5px;">1. Tóm tắt Điều hành (Kim tự tháp Minto
+          — Kết luận đặt trước)</h3>
+        <div class="kpi-grid" style="margin-bottom:14px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Doanh thu Ròng Tăng thêm / Năm</div>
+            <div class="kpi-value">+12,85 – 19,28 tỷ</div>
+            <div class="kpi-sub">+6,8% → +10,1% trên nền 190,05 tỷ/năm (đã chiết khấu trùng lặp P1–P2)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Hiệu quả Dự báo &amp; Tối ưu Lịch</div>
+            <div class="kpi-value">−46,94% MAE • +30,43%</div>
+            <div class="kpi-sub">LightGBM Q4 MAE = 4,151%; MILP C01 tăng +40,48 tr/tuần, cắt 22 suất</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Chi phí Vận hành (OpEx / Tháng)</div>
+            <div class="kpi-value">13,10 triệu / tháng</div>
+            <div class="kpi-sub">API AI 0,5tr • Cloud 3,0tr • Nhân lực 9,6tr (42h/tháng, 9 cụm rạp)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Hiệu quả Hoàn vốn (ROI Năm 1)</div>
+            <div class="kpi-value">&gt; 1.750% (&lt; 1 tháng)</div>
+            <div class="kpi-sub">Tính thận trọng trên biên LN gộp 40% (CapEx 120tr + OpEx 157,2tr)</div>
+          </div>
+        </div>
+
+        <!-- 2. Bảng 05 Đề xuất Hành động Ưu tiên -->
+        <h3 style="margin:14px 0 8px;color:var(--glx-primary);font-size:15.5px;">2. Danh mục 05 Đề xuất Hành động Ưu
+          tiên (P1 → P5) &amp; Kế hoạch Thử nghiệm Pilot</h3>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:52px;">Hạng</th>
+                <th style="width:200px;">Đề xuất &amp; Chủ trì</th>
+                <th>Bằng chứng Định lượng (Q1–Q8 &amp; Hạng mục D)</th>
+                <th>KPI Mục tiêu &amp; Thiết kế Pilot 3–4 tuần</th>
+                <th class="num" style="width:140px;">Tác động / Năm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-info">P1</span></td>
+                <td><strong>Lịch chiếu MILP + LightGBM T−7</strong><br><span
+                    style="font-size:12px;color:var(--text-muted);">Owner: Lập lịch &amp; DA</span></td>
+                <td>20.232 suất (9,24%) bán 0 vé; 26.172 cặp chồng giờ. MILP tại C01 cắt 274→252 suất, đạt 5/5 SLA, tăng
+                  <strong>+30,43%</strong> DT vé (+40,48 tr/tuần).
+                </td>
+                <td>Occ +1,5–2,5 đpt; 0 chồng giờ; giảm 60% giờ lập lịch. <strong>Pilot 4 tuần (DiD):</strong> 3 rạp
+                  (C01, C02, C09) vs 3 rạp đối chứng.</td>
+                <td class="num"><strong>9,50 tỷ VNĐ</strong><br><span style="font-size:11.5px;">(5,2 – 14,8 tỷ)</span>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-info">P2</span></td>
+                <td><strong>Đổi phòng Linh hoạt theo Độ mạnh Phim</strong><br><span
+                    style="font-size:12px;color:var(--text-muted);">Owner: Lập lịch &amp; QL Rạp</span></td>
+                <td>Q4: MHL lấp đầy chỉ <strong>4,06%</strong> vs phòng nhỏ <strong>14,20%</strong>; phim yếu ở MHL chỉ
+                  1,09–1,20%; phim mạnh phòng nhỏ cháy vé 3,63% (mất <strong>47.459,6 vé</strong>).</td>
+                <td>Giảm Sold-out phòng nhỏ &lt;1,5%; nâng Occ MHL ≥7,5%. <strong>A/B cặp suất cuối tuần 3 tuần</strong>
+                  tại C01 &amp; C07.</td>
+                <td class="num"><strong>5,31 tỷ VNĐ</strong><br><span style="font-size:11.5px;">(1,87 – 10,9 tỷ)</span>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-ok">P3</span></td>
+                <td><strong>Pre-order F&amp;B App/Web &amp; Combo Hoạt hình/Khuya</strong><br><span
+                    style="font-size:12px;color:var(--text-muted);">Owner: Marketing &amp; F&amp;B</span></td>
+                <td>Q5: Attach Online chỉ <strong>13,50–13,67%</strong> (<code>SPP 8.913đ</code> năm 2025) vs Quầy
+                  <strong>34,35–34,90%</strong> (<code>SPP 22.689đ</code>, gấp 2,55×). Hoạt hình cao nhất (18.235đ).
+                </td>
+                <td>Nâng Attach Online +6 đpt (≥19,6%); SPP Online ≥13,5k. <strong>A/B Test 50/50 trên App (3
+                    tuần)</strong> với ưu đãi 12%.</td>
+                <td class="num"><strong>6,40 tỷ VNĐ</strong><br><span style="font-size:11.5px;">(3,2 – 9,6 tỷ)</span>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-warn">P4</span></td>
+                <td><strong>Thứ Ba 45k ghép Combo Bắp nước 49k</strong><br><span
+                    style="font-size:12px;color:var(--text-muted);">Owner: Thương mại &amp; F&amp;B</span></td>
+                <td>Q6 DiD HC1 (Parallel Trends <code>p=0,1422</code>): Occ +5,41 đpt, DT vé +59,3k nhưng F&amp;B giảm
+                  <strong>−38,8k</strong> → Tổng DT/suất (+20,5k, <code>p=0,5473</code>) chưa tăng ròng.
+                </td>
+                <td>Khôi phục ≥50% F&amp;B (+19,4k/suất); Tổng DT/suất có ý nghĩa <code>p&lt;0,05</code>. <strong>Pilot
+                    4 Thứ Ba</strong> gói 94k tại 4 rạp vs 5 rạp đối chứng.</td>
+                <td class="num"><strong>2,85 tỷ VNĐ</strong><br><span style="font-size:11.5px;">(1,4 – 4,3 tỷ)</span>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-danger">P5</span></td>
+                <td><strong>Bảo trì Kỹ thuật theo Cảnh báo SPC +2σ</strong><br><span
+                    style="font-size:12px;color:var(--text-muted);">Owner: Kỹ thuật &amp; QL Rạp</span></td>
+                <td>Q7 NLP (<code>F1=0,9581</code>): C07 Đà Nẵng đột biến 3 tháng (03–05/2025), 141–152 review xấu/tháng
+                  (đỉnh <strong>53,52%</strong>), <em>Âm thanh/Hình ảnh</em> tăng 12,5×.</td>
+                <td>Rút thời gian sửa MTTR từ 3–4 tháng → &lt;14 ngày; Rating ≥3,5★. <strong>Pilot 4 tuần</strong> tại
+                  C07 &amp; C01 theo quy trình 4 làn bơi Swimlane.</td>
+                <td class="num"><strong>1,65 tỷ VNĐ</strong><br><span style="font-size:11.5px;">(0,8 – 2,6 tỷ)</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3. Dự toán OpEx & Kiểm toán Tuân thủ -->
+        <div class="grid-2" style="margin-bottom:0;">
+          <div>
+            <h3 style="margin:8px 0 8px;color:var(--glx-primary);font-size:15px;">3. Dự toán Chi phí Vận hành Hàng tháng
+              (13,10 triệu/tháng)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cấu phần OpEx</th>
+                    <th>Tối ưu vận hành</th>
+                    <th class="num">VNĐ / tháng</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>API AI / LLM</strong></td>
+                    <td>Local Synthesizer + Caching 70% + TF-IDF cục bộ</td>
+                    <td class="num"><strong>500.000</strong> (3,8%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hạ tầng Cloud</strong></td>
+                    <td>VM 4 vCPU/16GB + Storage 100GB + Backup 24/7</td>
+                    <td class="num"><strong>3.000.000</strong> (22,9%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nhân lực HITL</strong></td>
+                    <td>42h/tháng: DA (16h) + 9 QL Rạp (18h) + IT (8h)</td>
+                    <td class="num"><strong>9.600.000</strong> (73,3%)</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2"><strong>TỔNG OPEX HÀNG NĂM: 157,2 triệu VNĐ (&lt;0,09% DT)</strong></td>
+                    <td class="num"><strong>13.100.000</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin:8px 0 8px;color:var(--glx-primary);font-size:15px;">4. Kết quả Kiểm toán Tuân thủ (Phụ lục
+              A, B, C, D &amp; Mục 10)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tiêu chí kiểm toán</th>
+                    <th>Kết quả xác minh thực tế</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Phụ lục D (8 CSV gốc)</strong></td>
+                    <td><span class="badge badge-ok">ĐẠT 100%</span> 4.971.880 dòng; tách 27,01% F&amp;B &amp; 60,02% vé
+                      vãng lai</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mục 10.1 (Bảo mật PII)</strong></td>
+                    <td><span class="badge badge-ok">ĐẠT 100%</span> 0 đọc <code>members.csv</code> ở BI/Agent; 0 rò rỉ
+                      PII trên 32.617 review</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Phụ lục A (Dự báo BG4)</strong></td>
+                    <td><span class="badge badge-ok">ĐẠT 100%</span> Từng suất T−7; 0 ngày chồng Train/Test; giảm 46,94%
+                      MAE</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Phụ lục B &amp; C (BG7, BG10)</strong></td>
+                    <td><span class="badge badge-ok">ĐẠT 100%</span> Nhật ký AI đủ 7 cột; AI Agent <strong>30/30 câu (0
+                        bịa số, 5/5 bẫy)</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="directExportBar">
+        <div class="card-title">
+          <span>📚 Kho Hồ sơ Nghiệm thu Chi tiết (BG1 – BG10 &amp; Phụ lục A, B, C, D)</span>
+          <span class="badge badge-ok">100% Kiểm chứng Python Sandbox</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã / Phụ lục</th>
+                <th>Tên tài liệu bàn giao</th>
+                <th>Định dạng</th>
+                <th>Tải xuống trực tiếp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BG9 (H)</strong></td>
+                <td>Báo cáo Tổng hợp &amp; Đề xuất Ban Giám đốc (Minto, P1–P5, OpEx, ROI, Phụ lục A–D)</td>
+                <td>Word (.docx)</td>
+                <td><a class="export-link primary" href="Bao_Cao_Tong_Hop_Va_De_Xuat_Ban_Giam_Doc_Hang_Muc_H.docx"
+                    download>Tải .docx</a></td>
+              </tr>
+              <tr>
+                <td><strong>BG8 (H)</strong></td>
+                <td>Bộ 4 Sơ đồ Luồng Xử lý (ISO 5807) &amp; Mô phỏng 2 Kịch bản Dữ liệu thật</td>
+                <td>Markdown</td>
+                <td><a class="export-link" href="Bo_So_Do_Luong_Va_Mo_Phong_Hang_Muc_H.md" download>Tải .md</a></td>
+              </tr>
+              <tr>
+                <td><strong>BG9 (H)</strong></td>
+                <td>Kịch bản Thuyết trình 15 Phút &amp; Ngân hàng 10 Câu hỏi Phản biện Q&amp;A</td>
+                <td>Markdown</td>
+                <td><a class="export-link" href="Kich_Ban_Thuyet_Trinh_Va_QA_Hang_Muc_H.md" download>Tải .md</a></td>
+              </tr>
+              <tr>
+                <td><strong>Phụ lục A &amp; D</strong></td>
+                <td>Báo cáo Kiểm tra Tuân thủ Lược đồ 8 tệp, Đạo đức PII (Mục 10) &amp; Mô hình BG4</td>
+                <td>Markdown</td>
+                <td><a class="export-link" href="Kiem_Tra_Tuan_Thu_PhuLuc_AD.md" download>Tải .md</a></td>
+              </tr>
+              <tr>
+                <td><strong>BG10 (Phụ lục B)</strong></td>
+                <td>Nhật ký Sử dụng AI &amp; Kiểm chứng Con người (Đủ 7 cột chuẩn Phụ lục B)</td>
+                <td>Excel (.xlsx)</td>
+                <td><a class="export-link ok"
+                    href="HO_SO_BAN_GIAO_DU_AN/BG10_TatCa_NhatKyAI_PhanCongThanhVien/BG10_Nhat_Ky_Su_Dung_AI.xlsx"
+                    download>Tải .xlsx</a></td>
+              </tr>
+              <tr>
+                <td><strong>BG7 (Phụ lục C)</strong></td>
+                <td>Bảng Kết quả Kiểm thử 30 Câu AI Agent qua 2 Vòng (23/30 → 30/30, 0 bịa số)</td>
+                <td>Excel (.xlsx)</td>
+                <td><a class="export-link ok" href="Bang_Ket_Qua_Kiem_Thu_30_Cau.xlsx" download>Tải .xlsx</a></td>
+              </tr>
+              <tr>
+                <td><strong>BG4 (D)</strong></td>
+                <td>Lịch chiếu Đề xuất Tối ưu 1 Tuần MILP (+30,43% Doanh thu vé, 5/5 SLA)</td>
+                <td>Excel (.xlsx)</td>
+                <td><a class="export-link ok" href="lich_chieu_de_xuat_1_tuan.xlsx" download>Tải .xlsx</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Diagram Lightbox Modal (Click any Mermaid diagram to zoom) -->
+  <div class="diagram-modal" id="diagramModal" role="dialog" aria-modal="true">
+    <div class="diagram-modal-card">
+      <div class="diagram-modal-head">
+        <h3 id="diagramModalTitle">Xem chi tiết sơ đồ</h3>
+        <div class="mermaid-toolbar">
+          <button class="btn btn-sm" type="button" id="btnModalZoomOut">− Thu nhỏ</button>
+          <button class="btn btn-sm" type="button" id="btnModalZoomReset">100%</button>
+          <button class="btn btn-sm" type="button" id="btnModalZoomIn">+ Phóng to</button>
+          <button class="btn btn-sm btn-primary" type="button" id="btnModalClose">✕ Đóng (ESC)</button>
+        </div>
+      </div>
+      <div class="diagram-modal-body" id="diagramModalBody">
+        <div class="diagram-modal-stage" id="diagramModalStage"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=24"></script>
+  <script src="app.js?v=24"></script>
+</body>
+
+</html>

@@ -1,0 +1,5 @@
+﻿segment,shows_q4,mae_occ_baseline_pct,mae_tkt_baseline,mae_occ_ridge_pct,mae_tkt_ridge,improvement_ridge_pct,mae_occ_lgbm_pct,mae_tkt_lgbm,improvement_lgbm_pct,meets_15pct_goal
+Toàn bộ tập Quý 4/2025,27495,7.823,12.49,6.132,8.47,21.61,4.151,5.68,46.94,ĐẠT (>=15%)
+Phim mới tuần đầu (tuoi_phim <= 7),7728,10.643,16.22,10.685,14.64,-0.4,7.89,10.74,25.86,ĐẠT (>=15%)
+Suất chiếu bán hết vé (co_ban_het_ve == 1),74,73.313,77.75,51.766,56.6,29.39,44.343,49.26,39.52,ĐẠT (>=15%)
+Phim đã có lịch sử (tuoi_phim > 7),19767,6.72,11.02,4.352,6.06,35.23,2.689,3.7,59.98,ĐẠT (>=15%)

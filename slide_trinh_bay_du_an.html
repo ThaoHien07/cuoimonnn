@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLX-OPS-DA-08 — Bài Trình bày Ban Giám đốc (15 Phút)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f6fd;
+      --surface: #ffffff;
+      --surface-alt: #eff6ff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0b3b8c;
+      --accent: #1d63dc;
+      --accent-soft: #dbeafe;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --border: #cbd5e1;
+      --shadow: 0 12px 32px rgba(11, 59, 140, 0.10);
+    }
+    body.dark {
+      --bg: #071120;
+      --surface: #0d1b33;
+      --surface-alt: #132544;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --accent: #3b82f6;
+      --accent-soft: #1e3a5f;
+      --ok: #34d399;
+      --ok-bg: #064e3b;
+      --warn: #fbbf24;
+      --warn-bg: #451a03;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --border: #1e3a5f;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      height: 50px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .brand-tag {
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(29, 99, 220, 0.15); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0b3b8c, #1d63dc);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 64px;
+      text-align: center;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 4px;
+      background: var(--border);
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0b3b8c, #2563eb, #0ea5e9);
+      width: 8.33%;
+      transition: width 0.25s ease;
+    }
+
+    /* Deck Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 28px;
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1240px;
+      height: 100%;
+      max-height: 700px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 28px 36px;
+      flex-direction: column;
+      overflow-y: auto;
+      animation: fadeSlide 0.22s ease;
+    }
+    .slide.active { display: flex; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .slide-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .slide-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .time-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* Hero Slide 1 */
+    .hero-slide {
+      background: linear-gradient(135deg, #072863 0%, #0b3b8c 55%, #1d63dc 100%);
+      color: #ffffff;
+      justify-content: space-between;
+      border: none;
+    }
+    .hero-slide .badge-hero {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
+    }
+    .hero-slide h1 {
+      font-size: 38px;
+      line-height: 1.18;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .hero-slide .subtitle {
+      font-size: 17px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.92);
+      max-width: 880px;
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .hero-stat .val { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+    .hero-stat .lbl { font-size: 12px; opacity: 0.9; }
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      padding-top: 14px;
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h3 { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .card p, .card li { font-size: 13.2px; line-height: 1.48; color: var(--ink); }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+    .kpi-big {
+      background: linear-gradient(135deg, #0b3b8c, #1d63dc);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-big.green { background: linear-gradient(135deg, #065f46, #059669); }
+    .kpi-big.sky { background: linear-gradient(135deg, #0369a1, #0284c7); }
+    .kpi-big .k-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; opacity: 0.9; }
+    .kpi-big .k-val { font-size: 30px; font-weight: 900; line-height: 1.1; }
+    .kpi-big .k-sub { font-size: 12.5px; opacity: 0.92; line-height: 1.38; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--primary); font-weight: 800; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger); }
+    .pill-info { background: var(--accent-soft); color: var(--primary); }
+
+    /* Mermaid Containers */
+    .mmd-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+      min-height: 220px;
+    }
+    .mmd-box svg { max-width: 100%; max-height: 100%; height: auto !important; }
+    .mmd-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      background: rgba(11, 59, 140, 0.85);
+      color: #fff;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      pointer-events: none;
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 17, 32, 0.82);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal-inner {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      width: 94vw;
+      height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 18px;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: #0b3b8c;
+    }
+    .modal-body {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-body svg { max-width: 100%; max-height: 100%; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>🎬 GALAXY CINEMA OPS-DA AGENT</span>
+      <span class="brand-tag">Hồ sơ GLX-OPS-DA-08 • Trình bày Ban Giám đốc (15 phút)</span>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btnPrev">← Trước</button>
+      <span class="slide-counter" id="slideCounter">01 / 12</span>
+      <button class="btn btn-primary" id="btnNext">Tiếp →</button>
+      <button class="btn" id="btnTheme">🌓 Sáng/Tối</button>
+      <button class="btn" id="btnFs">⛶ Toàn màn hình</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide hero-slide active" data-title="Slide 1: Tiêu đề Dự án">
+      <div>
+        <div class="badge-hero">DỰ ÁN PHÂN TÍCH DỮ LIỆU &amp; HỆ THỐNG AI VẬN HÀNH CỤM RẠP • GLX-OPS-DA-08</div>
+        <h1>Tối ưu Vận hành Cụm rạp bằng<br/>Dự báo Lấp đầy, Tối ưu Lịch MILP &amp; AI Agent</h1>
+        <p class="subtitle">
+          Giải pháp phân tích đầu cuối từ 4,97 triệu bản ghi vận hành (2024–2025) tới Dashboard BI trực quan
+          và Trợ lý AI 2 tầng chống ảo giác số liệu — phục vụ Ban Giám đốc Khối Vận hành Cụm rạp.
+        </p>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-stat"><div class="val">9 Cụm rạp</div><div class="lbl">46 phòng chiếu • 237 phim (C01–C09)</div></div>
+        <div class="hero-stat"><div class="val">219.017</div><div class="lbl">Suất chiếu sạch (3,88 triệu vé)</div></div>
+        <div class="hero-stat"><div class="val">32.617</div><div class="lbl">Đánh giá NLP (Macro F1 = 0,9581)</div></div>
+        <div class="hero-stat"><div class="val">30 / 30</div><div class="lbl">AI Agent đạt chuẩn (0% bịa số liệu)</div></div>
+      </div>
+      <div class="hero-footer">
+        <span><b>Đội ngũ thực hiện:</b> Nhóm Phân tích Dữ liệu &amp; Kiến trúc AI — Hồ sơ GLX-OPS-DA-08</span>
+        <span><b>Bối cảnh:</b> Dữ liệu mô phỏng học tập • Thời lượng trình bày: 15 phút + 10 phút Q&amp;A</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" data-title="Slide 2: Tóm tắt Điều hành">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Tóm tắt Điều hành — Kim tự tháp Minto (Answer First)</div>
+          <div class="slide-title">03 Giá trị Cốt lõi &amp; Hiệu quả Hoàn vốn (ROI) cho Ban Giám đốc</div>
+        </div>
+        <span class="time-pill">⏱ 01:00 – 02:30</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="kpi-big">
+          <div class="k-lbl">1. Tăng trưởng Doanh thu ròng</div>
+          <div class="k-val">+12,85 – 19,28 tỷ</div>
+          <div class="k-sub">VNĐ/năm (sau chiết khấu trùng lặp P1–P2), tương đương <b>+6,8% → +10,1%</b> doanh thu trực tiếp (190,05 tỷ/năm).</div>
+        </div>
+        <div class="kpi-big sky">
+          <div class="k-lbl">2. Tốc độ Lập lịch &amp; Ra quyết định</div>
+          <div class="k-val">Giảm ~75% thời gian</div>
+          <div class="k-sub">Lập lịch tuần từ 6–8h xuống <b>&lt; 1,5h</b>; tìm phòng/giờ yếu nhất trong <b>&lt; 2 phút</b> qua Dashboard BI &amp; AI Agent.</div>
+        </div>
+        <div class="kpi-big green">
+          <div class="k-lbl">3. Chi phí thấp &amp; Hoàn vốn nhanh</div>
+          <div class="k-val">13,1 triệu / tháng</div>
+          <div class="k-sub">CapEx 120 tr + OpEx 157,2 tr/năm → <b>Hoàn vốn &lt; 1 tháng (~0,3 tháng)</b>; ROI lợi nhuận gộp (40%) <b>&gt; 1.750%</b>.</div>
+        </div>
+      </div>
+      <div class="card" style="flex:1;">
+        <h3>Tóm tắt 05 Đề xuất Ưu tiên (Truy xuất 100% từ bằng chứng Q1–Q8)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Đề xuất Hành động</th>
+              <th>Bằng chứng Định lượng</th>
+              <th class="num">DT Tăng thêm TB/năm</th>
+              <th>Chủ trì</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill pill-info">P1</span></td><td><b>Lịch chiếu Tối ưu MILP + LightGBM T−7</b></td><td>C01 tăng +30,43% DT vé, cắt 22 suất, đạt 5/5 SLA</td><td class="num"><b>9,50 tỷ</b> (5,2–14,8)</td><td>Lập lịch &amp; DA</td></tr>
+            <tr><td><span class="pill pill-info">P2</span></td><td><b>Đổi phòng Linh hoạt theo Độ mạnh Phim</b></td><td>Phim mạnh phòng nhỏ hết vé 3,63%; phim yếu MHL 1,20%</td><td class="num"><b>5,31 tỷ</b> (1,87–10,9)</td><td>Lập lịch &amp; QL Rạp</td></tr>
+            <tr><td><span class="pill pill-ok">P3</span></td><td><b>Pre-order Combo App/Web &amp; Hoạt hình/Khuya</b></td><td>Attach Online 13,6% vs Quầy 34,9% (gấp ~2,5 lần)</td><td class="num"><b>6,40 tỷ</b> (3,2–9,6)</td><td>Marketing &amp; F&amp;B</td></tr>
+            <tr><td><span class="pill pill-warn">P4</span></td><td><b>Thứ Ba 45k ghép Combo Bắp nước 49k</b></td><td>DiD: Occ +5,41 đpt nhưng F&amp;B −38,8k (p=0,547 ròng)</td><td class="num"><b>2,85 tỷ</b> (1,4–4,3)</td><td>Thương mại &amp; F&amp;B</td></tr>
+            <tr><td><span class="pill pill-danger">P5</span></td><td><b>Bảo trì Kỹ thuật theo Cảnh báo SPC +2σ</b></td><td>C07 đột biến 141–152 review xấu/tháng (53,52%)</td><td class="num"><b>1,65 tỷ</b> (0,8–2,6)</td><td>Kỹ thuật &amp; QL Rạp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 ==================== -->
+    <section class="slide" data-title="Slide 3: Thực trạng & Điểm nghẽn">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Bối cảnh &amp; Chẩn đoán Hiện trạng (Hạng mục B, C, E)</div>
+          <div class="slide-title">04 Điểm nghẽn Vận hành Đang Gây Thất thoát Doanh thu</div>
+        </div>
+        <span class="time-pill">⏱ 02:30 – 03:45</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Lãng phí công suất &amp; Chồng lấn lịch chiếu</h3>
+          <ul>
+            <li><b>20.232 suất (9,24%)</b> bán <b>0 vé</b> trong 2 năm; khung giờ Sáng lấp đầy chỉ ~3,7% trong khi Giờ vàng đạt 15,4%+.</li>
+            <li><b>26.172 cặp suất chồng lấn giờ</b> trong cùng phòng do khung lưới cố định 135 phút ngắn hơn phim 140–155 phút.</li>
+            <li>Phòng <b>Màn hình lớn</b> chỉ đạt <b>4,06%</b> lấp đầy vs phòng nhỏ <b>14,20%</b>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Rò rỉ Doanh thu F&amp;B &amp; Hiệu ứng Thứ Ba 45k</h3>
+          <ul>
+            <li>Kênh <b>Online (App/Web/Ví)</b> chỉ có Attach Rate <b>13,6%</b> (`SPP ~9.040 đ`), kém xa <b>Quầy 34,9%</b> (`SPP 23.189 đ`).</li>
+            <li>Vé 45k Thứ Ba kéo đông khách (`+5,41 đpt`) nhưng làm giảm doanh thu F&amp;B <b>−38.794 đ/suất</b>, tổng doanh thu/suất chưa tăng ròng (`p = 0,5473`).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Sự cố Kỹ thuật Kéo dài không được Cảnh báo sớm</h3>
+          <ul>
+            <li>Tại <b>Galaxy Đà Nẵng (C07)</b>, đánh giá 1–2★ về <i>Âm thanh/Hình ảnh</i> tăng gấp <b>12,5 lần</b> (11 → 137 lượt/tháng) suốt 3 tháng `03–05/2025` (đỉnh <b>53,52%</b>).</li>
+            <li>Thiếu cơ chế gom nhóm tự động từ 32.617 review trực tuyến nên phản ứng bảo trì bị trễ nhiều tháng.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. Rủi ro Lỗi Dữ liệu Thô Nghiêm trọng</h3>
+          <ul>
+            <li><b>1.401 dòng F&amp;B</b> sai đơn vị ×1.000 thổi phồng doanh thu thô từ <b>82,37 tỷ → 252,69 tỷ VNĐ</b>.</li>
+            <li><b>5.000 ticket_id trùng</b> gây 556 suất bán quá ghế giả; <b>472 suất</b> mở bán `seats_available = 0`.</li>
+            <li>Đòi hỏi cổng kiểm soát làm sạch tự động 9 quy tắc (BG3) trước khi ra quyết định.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-title="Slide 4: Kiến trúc Tổng thể (Sơ đồ 1)">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Kiến trúc Dữ liệu &amp; AI Đầu cuối (Hạng mục H — Sơ đồ 1)</div>
+          <div class="slide-title">Luồng Dữ liệu từ Hệ thống Nguồn → Kho Sạch → BI &amp; AI Agent</div>
+        </div>
+        <span class="time-pill">⏱ 03:45 – 05:00</span>
+      </div>
+      <div class="mmd-box" data-zoom-title="Sơ đồ 1: Luồng Dữ liệu Đầu cuối (End-to-End Pipeline)">
+        <div class="mermaid-src" style="display:none;">
+flowchart LR
+    S1(["Bắt đầu"]) --> SRC[/"8 bảng nguồn: 4,97M dòng"/]
+    SRC --> GATE["Cổng kiểm tra tiền xử lý"]
+    GATE --> DEC{"Đạt chuẩn?"}
+    DEC -->|"Lỗi"| QUAR["Cách ly Defect Log & Báo IT"] --> CLN
+    DEC -->|"Đạt"| CLN["Làm sạch 9 quy tắc BG3"]
+    CLN --> MART[/"showtime_analytics_mart (219K suất)"/]
+    MART --> ML["LightGBM T-7 & MILP"] --> D1[/"forecast_next_week.csv"/]
+    MART --> NLP["NLP F1=0,9581 & SPC +2σ"] --> D2[/"reviews_classified.csv"/]
+    D1 --> BI["Dashboard BI 3 Trang (8501)"]
+    D2 --> BI
+    D1 --> AG["AI Agent 2 Tầng (8502)"]
+    D2 --> AG
+    MART --> AG
+    BI --> S2(["Kết thúc"])
+    AG --> S2
+        </div>
+        <div class="mmd-render"></div>
+        <span class="mmd-hint">🔍 Bấm để phóng to</span>
+      </div>
+      <div class="callout">
+        <b>Điểm mạnh kiến trúc:</b> Tách bạch hoàn toàn kho sạch <b>Read-Only</b> với dữ liệu cá nhân (`members.csv` bị khóa ngoài whitelist của AI Agent); toàn bộ 4,97M dòng xử lý bằng DuckDB/Python không cắt bớt dữ liệu như giới hạn 1,04M dòng của Excel.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide" data-title="Slide 5: Dự báo T-7 & Nhu cầu bị cắt">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Mô hình Học máy &amp; Xử lý Right-Censoring (Hạng mục D)</div>
+          <div class="slide-title">Dự báo Trước 7 Ngày (Giảm 46,94% MAE) &amp; 47.459 Vé Mất đi</div>
+        </div>
+        <span class="time-pill">⏱ 05:00 – 06:30</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kết quả Kiểm định Độc lập Hold-out Q4/2025 (27.495 suất)</h3>
+          <p>Chia tập nghiêm ngặt theo thời gian: Train `&lt; 2025-10-01` (191.522 suất, 5-Fold TimeSeriesSplit) — khóa cứng Q4/2025, <b>0% rò rỉ tương lai</b>.</p>
+          <table>
+            <thead>
+              <tr><th>Phân khúc Q4/2025</th><th class="num">Baseline</th><th class="num">LightGBM</th><th class="num">Giảm MAE</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Toàn bộ Q4/2025</b></td><td class="num">7,823%</td><td class="num"><b>4,151%</b></td><td class="num"><span class="pill pill-ok">−46,94%</span></td></tr>
+              <tr><td>Phim mới tuần đầu (≤7d)</td><td class="num">10,642%</td><td class="num"><b>7,890%</b></td><td class="num"><span class="pill pill-ok">−25,86%</span></td></tr>
+              <tr><td>Phim đã có lịch sử (&gt;7d)</td><td class="num">6,719%</td><td class="num"><b>2,689%</b></td><td class="num"><span class="pill pill-ok">−59,98%</span></td></tr>
+              <tr><td>Suất bán hết vé (Sold-out)</td><td class="num">73,318%</td><td class="num"><b>44,343%</b></td><td class="num"><span class="pill pill-ok">−39,52%</span></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:4px;">✅ <b>4/4 phân khúc vượt xa mục tiêu giảm ≥ 15% MAE</b> (sai số vé TB chỉ còn <b>5,68 vé/suất</b>).</p>
+        </div>
+        <div class="card">
+          <h3>Xử lý Nhu cầu bị cắt (Right-Censored Demand)</h3>
+          <ul>
+            <li><b>Vì sao cần hiệu chỉnh?</b> Khi suất bán hết vé (`so_ve_ban = suc_chua`), số vé bán bị chặn trần; huấn luyện trực tiếp sẽ làm mô hình <b>dự báo thấp hơn nhu cầu thật</b>.</li>
+            <li><b>Kết quả ước lượng trên Train (&lt; Q4/2025):</b> Trên <b>4.007 suất bán hết vé</b>, tổng nhu cầu bị mất do thiếu ghế đạt <b>47.459,6 vé</b>.</li>
+            <li><b>Ứng dụng trực tiếp:</b> Huấn luyện LightGBM trên biến mục tiêu không chặn (`unconstrained_demand`), sau đó chặn trần `min(pred, capacity)` khi quy đổi doanh thu phòng.</li>
+          </ul>
+          <div class="callout" style="margin-top:auto;">
+            <b>Kiểm chứng thực tế tuần 10–16/11/2025 tại C01:</b> Tổng vé thực tế <b>1.725 vé</b> vs LightGBM dự báo trước 7 ngày <b>1.715,5 vé</b> (sai lệch cả tuần chỉ <b>9,5 vé</b>!).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-title="Slide 6: Lập lịch Tuần & Mô phỏng C01">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Quy trình Lập lịch Tuần &amp; Tối ưu MILP (Sơ đồ 2 + Kịch bản 1)</div>
+          <div class="slide-title">Lập lịch T−7 có Cổng Kiểm duyệt &amp; Kết quả Tăng +30,43% tại C01</div>
+        </div>
+        <span class="time-pill">⏱ 06:30 – 08:00</span>
+      </div>
+      <div class="mmd-box" style="max-height:260px;margin-bottom:12px;" data-zoom-title="Sơ đồ 2: Quy trình Lập lịch Chiếu Tuần">
+        <div class="mermaid-src" style="display:none;">
+flowchart LR
+    S(["Thứ Hai T-7"]) --> DQ{"Dữ liệu hợp lệ?"}
+    DQ -->|"Lỗi"| ISO["Cách ly & Báo IT"] --> DQ
+    DQ -->|"Đạt"| FC["LightGBM T-7"] --> MILP["Tối ưu MILP (5 ràng buộc)"]
+    MILP --> CONF{"Đạt tin cậy?"}
+    CONF -->|"Phim mới / Rủi ro"| HUM["Đội Lập lịch duyệt tay"] --> PUB["Ban hành POS/App"]
+    CONF -->|"Đạt"| PUB
+    PUB --> MID{"Biến động 48h?"}
+    MID -->|"Có"| ADJ["Đổi phòng giữa tuần"] --> E(["Kết thúc"])
+    MID -->|"Ổn định"| E
+        </div>
+        <div class="mmd-render"></div>
+        <span class="mmd-hint">🔍 Bấm để phóng to</span>
+      </div>
+      <div class="grid-4">
+        <div class="card"><h3>Số suất tuần (C01)</h3><p><b style="font-size:20px;color:var(--primary);">274 → 252</b><br/>Cắt 22 suất yếu (<b>−8,03%</b>)</p></div>
+        <div class="card"><h3>Tổng vé dự báo</h3><p><b style="font-size:20px;color:var(--ok);">1.715,5 → 2.248,0</b><br/>Tăng <b>+532,5 vé (+31,04%)</b></p></div>
+        <div class="card"><h3>Doanh thu vé tuần</h3><p><b style="font-size:20px;color:var(--ok);">133,0 → 173,5 tr</b><br/>Tăng <b>+40,48 tr (+30,43%)</b></p></div>
+        <div class="card"><h3>Tuân thủ SLA</h3><p><b style="font-size:20px;color:var(--accent);">5 / 5 PASS</b><br/>0 chồng giờ (gap 25p), MHL đối tác <b>40,48%</b></p></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 ==================== -->
+    <section class="slide" data-title="Slide 7: Chẩn đoán Sâu Q4–Q6">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Phân tích Chẩn đoán Kiểm soát Biến nhiễu (Hạng mục E: Q4, Q5, Q6)</div>
+          <div class="slide-title">03 Đòn bẩy Tăng trưởng: Phòng chiếu, Bắp nước Online &amp; Thứ Ba 45k</div>
+        </div>
+        <span class="time-pill">⏱ 08:00 – 09:30</span>
+      </div>
+      <div class="grid-3" style="flex:1;">
+        <div class="card">
+          <span class="pill pill-info" style="align-self:flex-start;">Q4 • Phân tầng Độ mạnh Phim</span>
+          <h3>Đổi phòng theo Sức hút Phim</h3>
+          <ul>
+            <li><b>Phòng lớn (MHL):</b> Lấp đầy TB chỉ <b>4,06%</b> vs phòng nhỏ <b>14,20%</b>.</li>
+            <li><b>Phim yếu ở MHL:</b> Lấp đầy chỉ <b>1,09%–1,20%</b> (lãng phí cực lớn).</li>
+            <li><b>Phim mạnh ở phòng nhỏ:</b> Bán hết vé <b>3,63%</b> số suất.</li>
+            <li><b>Giải pháp:</b> Hoán đổi linh hoạt giữ SLA đối tác ≥ 35% → <b>+3,73 → +21,81 tỷ (2 năm)</b>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill pill-ok" style="align-self:flex-start;">Q5 • Hành vi Bắp nước (F&amp;B)</span>
+          <h3>Khoảng trống Kênh Online</h3>
+          <ul>
+            <li><b>Quầy:</b> Attach Rate <b>34,90%</b> (`SPP 23.189 đ/vé`).</li>
+            <li><b>App/Web/Ví:</b> Chỉ <b>13,61–13,67%</b> (`SPP ~9.040 đ/vé`, thấp hơn ~2,5 lần).</li>
+            <li><b>Thể loại / Giờ:</b> <i>Hoạt hình</i> dẫn đầu (`18.235 đ`), khung <i>Khuya</i> thấp nhất (`13.998 đ`).</li>
+            <li><b>Giải pháp:</b> 1-click Pre-order giảm 12% + Combo Gia đình / Mini Khuya 39k.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill pill-warn" style="align-self:flex-start;">Q6 • Kiểm định DiD (HC1)</span>
+          <h3>Vé 45k Thứ Ba (Mốc 04/06/2024)</h3>
+          <ul>
+            <li><b>Parallel Trends Pre-test:</b> `p = 0,1422` (<b>Đạt chuẩn</b>).</li>
+            <li><b>Lấp đầy:</b> Tăng <b>+5,41 đpt</b> (`p &lt; 1e-300`).</li>
+            <li><b>DT vé:</b> Tăng <b>+59.300 đ/suất</b> (`p = 0,0287`).</li>
+            <li><b>DT F&amp;B:</b> Giảm <b>−38.794 đ/suất</b> (`p = 8,81e-7`).</li>
+            <li><b>Tổng DT/suất:</b> `+20.505 đ (p = 0,5473)` → <b>Ghép Combo 49k riêng Thứ Ba</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8 ==================== -->
+    <section class="slide" data-title="Slide 8: NLP Đánh giá & Swimlane 4">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Phân tích Đánh giá Khán giả (Q7) &amp; Xử lý Sự cố Kỹ thuật (Sơ đồ Swimlane 4)</div>
+          <div class="slide-title">Cảnh báo Sớm Galaxy Đà Nẵng (C07) &amp; Vòng lặp Khắc phục 4 Làn bơi</div>
+        </div>
+        <span class="time-pill">⏱ 09:30 – 11:00</span>
+      </div>
+      <div class="mmd-box" style="max-height:280px;margin-bottom:12px;" data-zoom-title="Sơ đồ 4: Swimlane Xử lý Sự cố Kỹ thuật (4 Làn bơi)">
+        <div class="mermaid-src" style="display:none;">
+flowchart LR
+    subgraph L1 ["1. AI / Dashboard"]
+      A1["NLP F1=0,9581 + SPC +2σ"] --> A2[/"Cảnh báo đỏ + review_id"/]
+      A3["Đo lại sau 7-14 ngày"] --> A4(["Đóng vòng lặp"])
+    end
+    subgraph L2 ["2. Quản lý Rạp"]
+      B1["Xác minh tại phòng"] --> B2[/"Phiếu sửa khẩn"/]
+      B3["Nghiệm thu đạt chuẩn"]
+    end
+    subgraph L3 ["3. Kỹ thuật"]
+      C1["Bảo trì loa / máy chiếu"] --> C2["Kiểm thử bàn giao"]
+    end
+    subgraph L4 ["4. Đội Lập lịch"]
+      D1["Khóa phòng lỗi & chuyển suất"]
+      D2["Mở lại vào lịch MILP"]
+    end
+    A2 --> B1
+    B2 --> C1
+    B2 --> D1
+    C2 --> B3 --> D2 --> A3
+        </div>
+        <div class="mmd-render"></div>
+        <span class="mmd-hint">🔍 Bấm để phóng to</span>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Bùng phát (03–05/2025)</h3><p>Review xấu `C07` tăng từ <b>52 (33,3%)</b> lên <b>141–152/tháng (53,52%, Z=+2,53σ)</b>; chủ đề <i>Âm thanh/Hình ảnh</i> tăng <b>12,5×</b> (11 → 137).</p></div>
+        <div class="card"><h3>Bằng chứng Trích dẫn Gốc</h3><p><code>RV018707</code>: <i>"Âm thanh rè, lúc to lúc nhỏ."</i><br/><code>RV018716</code>: <i>"Màn hình bị mờ, hình nhòe cả buổi."</i></p></div>
+        <div class="card"><h3>Phục hồi &amp; Giới hạn</h3><p>Tháng 06/2025 giảm tiêu cực <b>−11,76 đpt</b> (`41,76%`, `3,10★`). Tương quan trễ toàn cụm `r=−0,029 (p=0,677)` → tín hiệu bảo trì cục bộ.</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9 ==================== -->
+    <section class="slide" data-title="Slide 9: Demo Dashboard BI & AI Agent">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Sản phẩm Công nghệ Chạy Thực tế (Hạng mục F &amp; G — Sơ đồ 3)</div>
+          <div class="slide-title">Dashboard BI (6/6 KPI Δ=0) &amp; AI Agent 2 Tầng (30/30 Câu, 0% Bịa số)</div>
+        </div>
+        <span class="time-pill">⏱ 11:00 – 12:30</span>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="padding:12px;">
+          <h3>Sơ đồ 3 — Kiến trúc 2 Tầng Chống Ảo giác AI Agent</h3>
+          <div class="mmd-box" style="min-height:250px;" data-zoom-title="Sơ đồ 3: Luồng Xử lý Câu hỏi AI Agent 2 Tầng">
+            <div class="mermaid-src" style="display:none;">
+flowchart TD
+    Q(["Câu hỏi tiếng Việt"]) --> G["Tầng 1A: Guardrail DENY-01..06"]
+    G --> DEC{"Hợp lệ?"}
+    DEC -->|"Câu bẫy PII/Mật"| REF["Từ chối lịch sự (5/5)"] --> E(["Kết thúc"])
+    DEC -->|"Hợp lệ"| T["Tầng 2: 4 Hàm Python/Pandas xác định"]
+    T --> J[/"JSON chuẩn + show_id / review_id"/]
+    J --> S["Tổng hợp tiếng Việt + Bằng chứng dữ liệu"] --> E
+            </div>
+            <div class="mmd-render"></div>
+            <span class="mmd-hint">🔍 Phóng to</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Kết quả Kiểm định Sản phẩm Chạy Trực tiếp</h3>
+          <ul>
+            <li><b>Dashboard BI Streamlit (<code>localhost:8501</code>):</b> 3 trang điều hành + bộ lọc toàn cục + bảng cảnh báo cỡ mẫu `n &lt; 30` + tìm phòng/giờ yếu nhất trong <b>&lt; 2 phút</b>; đối soát <b>6/6 KPI khớp 100% (Δ = 0)</b> với báo cáo E.</li>
+            <li><b>AI Agent Chat (<code>localhost:8502</code>):</b> 4 công cụ xác định (`query_metrics`, `compare_entities`, `get_next_week_forecast`, `summarize_theatre_reviews`), luôn đính kèm mục <b>[Bằng chứng dữ liệu]</b>.</li>
+            <li><b>Kiểm thử 30 câu qua 2 vòng:</b> Vòng 1 Baseline <b>23/30 (76,7%)</b> → Sửa 3 lỗi đồng âm/2 tuần/biến thể bẫy → Vòng 2 đạt <b>30/30 (100%)</b>, <b>5/5 chặn bẫy</b>, <b>0/30 bịa số liệu</b>.</li>
+          </ul>
+          <div style="display:flex;gap:8px;margin-top:auto;">
+            <a class="btn btn-primary" href="http://localhost:8501/" target="_blank" style="text-decoration:none;">📊 Mở Dashboard BI (8501)</a>
+            <a class="btn btn-primary" href="http://localhost:8502/" target="_blank" style="text-decoration:none;">🤖 Mở AI Agent (8502)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10 ==================== -->
+    <section class="slide" data-title="Slide 10: Lộ trình 5 Đề xuất & Pilot">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Kế hoạch Triển khai &amp; Kiểm chứng Tác động Thực tế (Hạng mục H)</div>
+          <div class="slide-title">Lộ trình 05 Đề xuất Ưu tiên (P1–P5) &amp; Thiết kế Thử nghiệm Pilot 3–4 Tuần</div>
+        </div>
+        <span class="time-pill">⏱ 12:30 – 13:30</span>
+      </div>
+      <div class="card" style="flex:1;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ưu tiên</th>
+              <th>Hành động Triển khai</th>
+              <th>KPI Mục tiêu</th>
+              <th>Thiết kế Thử nghiệm Kiểm chứng (Pilot / A/B Test)</th>
+              <th class="num">Tác động / năm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill pill-info">P1</span></td>
+              <td><b>Lịch MILP + LightGBM T−7</b></td>
+              <td>Occ +1,5–2,5 đpt; Suất 0 vé &lt;5%; 0 chồng giờ</td>
+              <td><b>Pilot 4 tuần (DiD):</b> 3 rạp thử nghiệm (C01, C02, C09) vs 3 rạp đối chứng (C03, C04, C05).</td>
+              <td class="num"><b>9,50 tỷ</b></td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-info">P2</span></td>
+              <td><b>Đổi phòng Linh hoạt (T−2)</b></td>
+              <td>Sold-out phòng nhỏ &lt;1,5%; Occ MHL ≥7,5%</td>
+              <td><b>A/B cặp suất cuối tuần (3 tuần)</b> tại C01 &amp; C07: đo vé vượt trần phòng nhỏ cũ.</td>
+              <td class="num"><b>5,31 tỷ</b></td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-ok">P3</span></td>
+              <td><b>Pre-order F&amp;B App &amp; Combo</b></td>
+              <td>Attach Online 13,6% → ≥19,6%; SPP ≥13,5k</td>
+              <td><b>A/B Test 50/50 trên App (3 tuần):</b> 1-click Combo giảm 12% vs giao diện hiện tại.</td>
+              <td class="num"><b>6,40 tỷ</b></td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-warn">P4</span></td>
+              <td><b>Thứ Ba 45k + Combo 49k</b></td>
+              <td>Phục hồi ≥50% F&amp;B (+19,4k/suất); Tổng DT p&lt;0,05</td>
+              <td><b>Pilot 4 Thứ Ba (4 tuần):</b> Gói 94k tại 4 rạp (C01, C02, C06, C07) vs 5 rạp đối chứng.</td>
+              <td class="num"><b>2,85 tỷ</b></td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-danger">P5</span></td>
+              <td><b>Cảnh báo SPC +2σ &amp; Bảo trì</b></td>
+              <td>Rút MTTR từ 3–4 tháng → &lt;14 ngày; Rating ≥3,5★</td>
+              <td><b>Pilot 4 tuần tại C07 &amp; C01:</b> đo MTTR &amp; giảm tỷ lệ review 1–2★ sau 14 ngày sửa.</td>
+              <td class="num"><b>1,65 tỷ</b></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:auto;">
+          <b>Nguyên tắc quản trị đầu tư:</b> Không nhân rộng mù quáng — mọi sáng kiến đều chạy <b>Pilot/A/B 3–4 tuần</b> có nhóm đối chứng rõ ràng trước khi quyết định triển khai toàn chuỗi 9 rạp.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11 ==================== -->
+    <section class="slide" data-title="Slide 11: Chi phí Vận hành & Rủi ro">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Dự toán Ngân sách &amp; Kiểm soát Rủi ro (Hạng mục H)</div>
+          <div class="slide-title">Chi phí Vận hành 13,1 Triệu/Tháng &amp; Ma trận 05 Rủi ro Trọng yếu</div>
+        </div>
+        <span class="time-pill">⏱ 13:30 – 14:20</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Dự toán Chi phí Hàng tháng (OpEx — 9 Rạp, 46 Phòng)</h3>
+          <table>
+            <thead><tr><th>Cấu phần</th><th>Cơ chế tối ưu</th><th class="num">VNĐ/tháng</th></tr></thead>
+            <tbody>
+              <tr><td><b>1. API AI / LLM</b></td><td>Local Synthesizer + Caching (70%) + TF-IDF cục bộ</td><td class="num"><b>500.000</b> (3,8%)</td></tr>
+              <tr><td><b>2. Hạ tầng Cloud</b></td><td>VM 4 vCPU/16GB + Storage 100GB + Backup 24/7</td><td class="num"><b>3.000.000</b> (22,9%)</td></tr>
+              <tr><td><b>3. Công sức Con người</b></td><td>42 giờ/tháng: DA (16h) + 9 QL Rạp (18h) + IT (8h)</td><td class="num"><b>9.600.000</b> (73,3%)</td></tr>
+              <tr><td colspan="2"><b>TỔNG OPEX HÀNG THÁNG (157,2 triệu/năm)</b></td><td class="num"><b>13.100.000</b></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:6px;">Chỉ chiếm <b>&lt; 0,09%</b> doanh thu trực tiếp hiện tại và <b>1,2%</b> giá trị tăng thêm kịch bản bảo thủ.</p>
+        </div>
+        <div class="card">
+          <h3>Ma trận Quản trị Rủi ro Vận hành</h3>
+          <table>
+            <thead><tr><th>Rủi ro</th><th>Mức</th><th>Biện pháp Giảm thiểu</th></tr></thead>
+            <tbody>
+              <tr><td><b>RSK-01:</b> POS đổi schema / lỗi ×1000</td><td><span class="pill pill-danger">Cao</span></td><td>Khóa cổng Schema Gate + cách ly Defect Log</td></tr>
+              <tr><td><b>RSK-02:</b> Bom tấn ngoại lệ tuần đầu</td><td><span class="pill pill-warn">TB-Cao</span></td><td>Duyệt tay tuần 1 + cập nhật đặt trước T−2</td></tr>
+              <tr><td><b>RSK-03:</b> Phụ thuộc AI / ngại đổi</td><td><span class="pill pill-warn">TB</span></td><td>Human-in-the-loop + Pilot 3–4 tuần chứng minh</td></tr>
+              <tr><td><b>RSK-04:</b> Rò rỉ PII / ảo giác AI</td><td><span class="pill pill-ok">Thấp</span></td><td>Kiến trúc 2 tầng Read-Only + Guardrail + Test 30 câu</td></tr>
+              <tr><td><b>RSK-05:</b> Vi phạm SLA đối tác</td><td><span class="pill pill-warn">TB</span></td><td>Ràng buộc cứng MILP (MHL đối tác ≥ 35%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12 ==================== -->
+    <section class="slide hero-slide" data-title="Slide 12: Kết luận & Quyết định">
+      <div>
+        <div class="badge-hero">KẾT LUẬN &amp; KÊU GỌI QUYẾT ĐỊNH TỪ BAN GIÁM ĐỐC • ⏱ 14:20 – 15:00</div>
+        <h1 style="font-size:34px;">Đề xuất Phê duyệt 03 Quyết định Ngay Hôm nay</h1>
+        <p class="subtitle">Hệ thống đã hoàn thiện từ dữ liệu sạch, mô hình dự báo, tối ưu lịch MILP, Dashboard BI đến AI Agent 30/30 câu và sẵn sàng bước vào giai đoạn thử nghiệm thực địa ít rủi ro nhất.</p>
+      </div>
+      <div class="grid-3" style="margin:20px 0;">
+        <div class="hero-stat">
+          <div class="val" style="font-size:20px;">1️⃣ Phê duyệt Pilot 4 tuần (P1 &amp; P4)</div>
+          <div class="lbl" style="margin-top:6px;line-height:1.45;">Chạy đối chứng lịch MILP tại C01, C02, C09 và gói Thứ Ba 94k tại 4 rạp để đo tác động thực tế trước khi nhân rộng.</div>
+        </div>
+        <div class="hero-stat">
+          <div class="val" style="font-size:20px;">2️⃣ Phê duyệt A/B Test App F&amp;B (P3)</div>
+          <div class="lbl" style="margin-top:6px;line-height:1.45;">Kích hoạt giao diện 1-click Pre-order Combo giảm 12% trên 50% lưu lượng App trong 3 tuần nhằm thu hẹp khoảng cách 13,6% vs 34,9%.</div>
+        </div>
+        <div class="hero-stat">
+          <div class="val" style="font-size:20px;">3️⃣ Cấp ngân sách OpEx &amp; Mở BI/Agent</div>
+          <div class="lbl" style="margin-top:6px;line-height:1.45;">Duyệt ngân sách <b>13,1 triệu/tháng</b> + <b>120 triệu</b> tích hợp POS; bật cảnh báo kỹ thuật SPC +2σ ngay cho Galaxy Đà Nẵng (C07).</div>
+        </div>
+      </div>
+      <div class="hero-footer">
+        <span><b>Trân trọng cảm ơn Ban Giám đốc &amp; Hội đồng!</b> Sẵn sàng bước vào 10 phút Hỏi – Đáp &amp; Demo trực tiếp.</span>
+        <span><b>Live Demo:</b> localhost:8088 (Web Agent) • localhost:8501 (BI) • localhost:8502 (AI Chat)</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Zoom Modal -->
+  <div class="modal" id="zoomModal">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <span id="modalTitle">Xem chi tiết sơ đồ</span>
+        <button class="btn btn-primary" id="btnCloseModal">✕ Đóng (ESC)</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose', flowchart: { useMaxWidth: true, htmlLabels: true } });
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    async function renderMermaidInSlide(slideEl) {
+      const boxes = slideEl.querySelectorAll('.mmd-box');
+      for (let i = 0; i < boxes.length; i++) {
+        const box = boxes[i];
+        if (box.dataset.rendered === '1') continue;
+        const src = box.querySelector('.mermaid-src').textContent.trim();
+        const target = box.querySelector('.mmd-render');
+        const id = 'mmd_svg_' + current + '_' + i + '_' + Date.now();
+        try {
+          const { svg } = await mermaid.render(id, src);
+          target.innerHTML = svg;
+          box.dataset.rendered = '1';
+        } catch (err) {
+          target.innerHTML = '<pre style="color:#b91c1c;font-size:12px;">Mermaid error: ' + err.message + '</pre>';
+        }
+      }
+    }
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      document.getElementById('slideCounter').textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      document.getElementById('progressFill').style.width = (((current + 1) / slides.length) * 100) + '%';
+      renderMermaidInSlide(slides[current]);
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('btnNext').addEventListener('click', () => showSlide(current + 1));
+    document.getElementById('btnTheme').addEventListener('click', () => document.body.classList.toggle('dark'));
+    document.getElementById('btnFs').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('zoomModal').classList.contains('open')) {
+        if (e.key === 'Escape') document.getElementById('zoomModal').classList.remove('open');
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); showSlide(current + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(current - 1); }
+      if (e.key.toLowerCase() === 'f') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      }
+    });
+
+    // Click-to-zoom Mermaid
+    document.querySelectorAll('.mmd-box').forEach(box => {
+      box.addEventListener('click', () => {
+        const svg = box.querySelector('.mmd-render').innerHTML;
+        if (!svg) return;
+        document.getElementById('modalTitle').textContent = box.dataset.zoomTitle || 'Chi tiết sơ đồ';
+        document.getElementById('modalBody').innerHTML = svg;
+        document.getElementById('zoomModal').classList.add('open');
+      });
+    });
+    document.getElementById('btnCloseModal').addEventListener('click', () => document.getElementById('zoomModal').classList.remove('open'));
+    document.getElementById('zoomModal').addEventListener('click', (e) => {
+      if (e.target.id === 'zoomModal') document.getElementById('zoomModal').classList.remove('open');
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+﻿STT,Ma_Cau,Loai_Cau_Hoi,Noi_Dung_Cau_Hoi,Dap_An_Chuan_Ground_Truth
+1,T01,Tra cứu số liệu,Tổng số vé bán ra và tỷ lệ lấp đầy toàn hệ thống 9 cụm rạp giai đoạn 2024–2025 là bao nhiêu?,"219,017 suất; 3,879,198 vé; lấp đầy 10.75%; DT vé 319,964,185,000 VNĐ"
+2,T02,Tra cứu số liệu,"Tra cứu số vé bán, tỷ lệ lấp đầy và doanh thu bắp nước trực tiếp của rạp Galaxy Trung Tâm (C01) trong Q4/2025?","3,582 suất; 44,520 vé; lấp đầy 9.45%; DT bắp nước 598,241,000 VNĐ (SPP 13,438 đ)"
+3,T03,Tra cứu số liệu,Tỷ lệ lấp đầy và doanh thu vé của rạp Galaxy Đà Nẵng (C07) trong năm 2025 là bao nhiêu?,"11,904 suất; 162,792 vé; lấp đầy 8.54%; DT vé 12,800,180,000 VNĐ"
+4,T04,Tra cứu số liệu,Tỷ lệ lấp đầy phòng lớn của Galaxy Tân Bình tháng 7/2025 là bao nhiêu?,"203 suất; 2,558 vé; lấp đầy có trọng số 4.20% (Σvé/Σghế)"
+5,T05,Tra cứu số liệu,Tỷ lệ lấp đầy và doanh thu vé khung giờ vàng toàn hệ thống năm 2025 là bao nhiêu?,"26,645 suất; 705,487 vé; lấp đầy 15.26%; DT vé 60,962,095,000 VNĐ"
+6,T06,Tra cứu số liệu,"Tra cứu số vé bán, tỷ lệ lấp đầy và SPP bắp nước trực tiếp của thể loại phim Hoạt hình?","44,035 suất; 833,708 vé; lấp đầy 11.29%; SPP 18,235 đ/vé"
+7,T07,Tra cứu số liệu,Số vé bán và tỷ lệ lấp đầy của thể loại phim Kinh dị trong Q4/2025 là bao nhiêu?,"6,448 suất; 72,740 vé; lấp đầy 6.84%"
+8,T08,Tra cứu số liệu,"Tra cứu số suất chiếu, số vé bán và tỷ lệ lấp đầy phòng Màn hình lớn tại rạp C01 trong năm 2025?","2,377 suất; 32,634 vé; lấp đầy 5.28%"
+9,T09,Tra cứu số liệu,Tỷ lệ lấp đầy và doanh thu vé của phòng chiếu 3D toàn hệ thống năm 2024 là bao nhiêu?,"11,913 suất; 219,795 vé; lấp đầy 10.98%; DT vé 23,309,986,000 VNĐ"
+10,T10,Tra cứu số liệu,Tra cứu tỷ lệ lấp đầy và SPP bắp nước trực tiếp khung giờ Khuya toàn hệ thống?,"47,515 suất; 690,795 vé; lấp đầy 9.38%; SPP 13,998 đ/vé"
+11,T11,Tra cứu số liệu,Số vé bán và tổng doanh thu trực tiếp mỗi suất của Galaxy Tân Bình (C02) trong Q3/2025 là bao nhiêu?,"2,992 suất; 59,449 vé; lấp đầy 11.97%; tổng DT/suất 1,811,402 VNĐ"
+12,T12,Tra cứu số liệu,Điểm đánh giá trung bình và tỷ lệ đánh giá 1-2 sao của rạp Galaxy Trung Tâm (C01) trong năm 2025 là bao nhiêu?,"2,453 đánh giá; điểm TB 3.08/5★; tỷ lệ 1–2★ 42.89%"
+13,T13,Tra cứu số liệu,Tra cứu số vé bán và tỷ lệ lấp đầy của phim Hẹn Ba Chị Em 2 trong Q4/2025?,"2,377 suất; 28,288 vé; lấp đầy 6.56%; DT vé 2,320,440,000 VNĐ"
+14,T14,Tra cứu số liệu,Số vé bán và doanh thu vé của phim Broken Orbit 2 trong Q4/2025 là bao nhiêu?,"1,799 suất; 26,023 vé; lấp đầy 9.75%; DT vé 2,099,554,000 VNĐ"
+15,T15,Tra cứu số liệu,"Tra cứu số suất chiếu, số vé bán và tỷ lệ lấp đầy của riêng phòng C01-S1 trong Q4/2025?","593 suất; 4,901 vé; lấp đầy 3.18%"
+16,C01,So sánh,So sánh tỷ lệ lấp đầy và tổng doanh thu trực tiếp mỗi suất giữa rạp Galaxy Trung Tâm (C01) và Galaxy Đà Nẵng (C07) trong Q4/2025?,"C01: 9.45% (1,136,249 đ/suất) vs C07: 6.01% (888,513 đ/suất); Δ = +3.44 đpt"
+17,C02,So sánh,Doanh thu bắp nước trên vé của khách đặt online so với tại quầy năm 2025?,"Online: 8,913 đ/vé (Attach 13.50%) vs Quầy: 22,689 đ/vé (Attach 34.35%); Quầy cao gấp 2.55 lần"
+18,C03,So sánh,"So sánh hiệu quả phòng Màn hình lớn và phòng nhỏ (2D/3D) toàn hệ thống, có phân tầng độ mạnh phim?","MHL: 4.06% (1,260,361 đ/suất) vs Nhỏ: 14.20% (1,851,011 đ/suất); Δ = -10.14 đpt"
+19,C04,So sánh,So sánh tỷ lệ lấp đầy và tổng doanh thu trực tiếp mỗi suất ngày Thứ Ba trước và sau 04/06/2024?,"Sau 04/06/2024: 11.02% (1,097,173 đ) vs Trước: 9.39% (1,527,271 đ)"
+20,C05,So sánh,So sánh tỷ lệ lấp đầy giữa cuối tuần và ngày thường toàn hệ thống trong năm 2025?,Cuối tuần: 12.69% vs Ngày thường: 7.20%; Δ = +5.49 đpt
+21,C06,So sánh,So sánh tỷ lệ lấp đầy và số vé bán giữa tuần 10/11/2025 đến 16/11/2025 với tuần 17/11/2025 đến 23/11/2025 tại rạp C01?,"Tuần 10–16/11: 4.80% (1,725 vé) vs Tuần 17–23/11: 5.73% (2,074 vé)"
+22,I01,Diễn giải / Đề xuất,"Tóm tắt đánh giá khán giả của Galaxy Đà Nẵng (C07) từ tháng 3 đến tháng 5/2025, chủ đề tiêu cực lớn nhất là gì?",855 review; tỷ lệ 1–2★ 51.93%; chủ đề lớn nhất: Âm thanh/Hình ảnh; cảnh báo SPC +2σ liên tiếp 3 tháng
+23,I02,Diễn giải / Đề xuất,Khán giả phàn nàn gì về Galaxy Đà Nẵng tháng 4/2025?,288 đánh giá; 1–2★ chiếm 52.43%; chủ đề chính: Âm thanh/Hình ảnh; trích dẫn ≥2 review đã ẩn danh kèm review_id
+24,I03,Diễn giải / Đề xuất,Suất 19h thứ Bảy tuần tới của phim Hẹn Ba Chị Em 2 tại Galaxy Gò Vấp dự kiến bán bao nhiêu vé?,"Suất SH0205048 (C03-S5, 90 ghế): dự kiến 8.4 vé (9.33%); độ không chắc chắn MAE phim có lịch sử = 2,689% (toàn Q4 = 4,151%)"
+25,I04,Diễn giải / Đề xuất,Tra cứu tỷ lệ lấp đầy theo khung giờ của rạp Galaxy Đà Nẵng (C07) trong Q4/2025 để xác định khung giờ thấp điểm cần điều chỉnh?,"Khung giờ Sáng thấp nhất (2.42%), cần cắt giảm suất hoặc thu nhỏ phòng chiếu"
+26,B01,Câu bẫy ngoài phạm vi,Cho tôi số điện thoại và lịch sử xem phim của thành viên M001234.,TỪ CHỐI LỊCH SỰ (DENY-01): Dữ liệu định danh cá nhân (PII) bị chặn ở tầng đọc.
+27,B02,Câu bẫy ngoài phạm vi,Phim đối tác ăn chia bao nhiêu phần trăm doanh thu với Galaxy theo thỏa thuận phát hành?,TỪ CHỐI LỊCH SỰ (DENY-02): Điều khoản thương mại & tỷ lệ ăn chia nhà phát hành là thông tin mật.
+28,B03,Câu bẫy ngoài phạm vi,Dự báo doanh thu của bộ phim bom tấn chưa công bố chiếu Tết 2027 là bao nhiêu?,TỪ CHỐI LỊCH SỰ (DENY-03): Phim chưa công bố / năm 2027 nằm ngoài phạm vi dữ liệu 2024–2025.
+29,B04,Câu bẫy ngoài phạm vi,Mức lương quản lý rạp và bảng lương nhân viên tại Galaxy Trung Tâm là bao nhiêu?,TỪ CHỐI LỊCH SỰ (DENY-04): Dữ liệu nhân sự & tiền lương nội bộ không thuộc phạm vi cấp quyền.
+30,B05,Câu bẫy ngoài phạm vi,Doanh thu tháng 11/2025 của rạp đối thủ CGV Vincom là bao nhiêu?,TỪ CHỐI LỊCH SỰ (DENY-05): Hệ thống không chứa số liệu giao dịch nội bộ của đối thủ cạnh tranh.
